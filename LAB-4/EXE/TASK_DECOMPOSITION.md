@@ -4,11 +4,15 @@
 - [ ] 0.1 Vite React 19 scaffold + react-router v7
 - [ ] 0.2 project-rules.md, TASK_DECOMPOSITION.md, AI_FAILURE_AUDIT.md
 - Commit: `chore: init react19 router7 vite & rules`
+- [ ] 0.3 Vitest + Testing Library, pin react-router v7
+- Commit: `chore: add vitest, testing-library and pin react-router v7`
 
 ## Exercise 1.1 — Performance & Resiliency (lazy + Suspense)
-- [ ] 1.1.1 Contract: `people.js` data (stable ids, role) + default-exported PersonDetail with 404 guard
-- Commit: `feat(ex1.1): add people data and PersonDetail contract`
-- [ ] 1.1.2 `React.lazy` at module level + `<Suspense>` skeleton (CLS = 0, aria-busy / aria-live)
+- [ ] 1.1.1 Contract in project-rules.md
+- Commit: `docs: define contract spec in project-rules.md`
+- [ ] 1.1.2 Failing tests for the lazy route
+- Commit: `test(ex1.1): add failing tests for lazy PersonDetail route`
+- [ ] 1.1.3 Implement data, PersonDetail, skeleton, lazy route (tests green)
 - Commit: `feat(ex1.1): lazy-load PersonDetail with Suspense skeleton`
 
 ## Exercise 1.2 / 1.2.1 — Router v7 syntax & layouts
