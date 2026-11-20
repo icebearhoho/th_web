@@ -1,30 +1,9 @@
-/* Same box model as the skeleton so the swap causes no layout shift */
-.details,
-.notFound {
+/* Same box as PersonDetailSkeleton.module.css so swapping them causes no layout shift (CLS = 0) */
+.detail {
   box-sizing: border-box;
   min-height: var(--detail-min-height);
   margin: 0;
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-}
-
-.details {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  align-content: start;
-  gap: 0.75rem 1.5rem;
-}
-
-.details dt {
-  font-weight: 600;
-  color: var(--text-h);
-}
-
-.details dd {
-  margin: 0;
-}
-
-.notFound {
-  color: #b42318;
 }

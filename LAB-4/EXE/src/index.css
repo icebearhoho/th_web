@@ -24,36 +24,27 @@ body {
   margin: 0;
 }
 
-header,
+nav,
 main {
   max-width: 40rem;
   margin: 0 auto;
   padding: 1rem;
 }
 
-h1 {
-  margin: 0 0 0.5rem;
-  color: var(--text-h);
-}
-
 nav {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
-.link,
-.active-link {
-  padding: 0.25rem 0.75rem;
-  border-radius: 0.25rem;
+nav a {
+  color: var(--text);
+}
+
+nav a.active {
   color: var(--text-h);
-  text-decoration: none;
+  font-weight: 700;
 }
 
-.link:hover {
-  background: var(--border);
-}
-
-.active-link {
-  background: var(--border);
-  font-weight: 600;
+h1 {
+  color: var(--text-h);
 }
