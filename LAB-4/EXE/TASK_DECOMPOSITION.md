@@ -37,6 +37,10 @@
 - Commit: `docs(audit): add Router v5 Switch failure`
 
 ## Exercise 1.2.2 — Master-detail (Sprint 1)
+- [x] S1.0 Contract in project-rules.md + WBS update
+- Commit: `docs: define Exercise 1.2.2 contract`
+- [ ] S1.1 Failing tests for sidebar, active link, detail `<dl>` and 404
+- Commit: `test(ex1.2.2): add failing tests for master-detail`
 - [ ] 1.2.2a PeopleLayout (sidebar NavLinks + Outlet), CSS Grid `minmax(280px, 1fr) 2fr`,
   people data comes back here
 - Commit: `feat: router layout`

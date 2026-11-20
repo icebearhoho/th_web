@@ -60,3 +60,24 @@
 - `src/main.jsx` owns `<BrowserRouter>`; tests use `<MemoryRouter>`.
 - Out of scope: people list, catch-all 404 route, header.
 - Acceptance: only the current NavLink has `aria-current="page"`; no console warnings.
+
+### Exercise 1.2.2 — Master-detail directory (Sprint 1, slides 11, 12 and 22)
+- `src/data/people.js`: `people: Array<{ id: string, name: string, role: string }>`,
+  7 entries with stable ids `sp-1` ... `sp-7`.
+- `src/components/PeopleLayout.jsx`: **default export** `PeopleLayout({ people })`.
+  `<div className="people-frame">` (the one allowed layout wrapper: a CSS Grid frame) holding
+  `<nav aria-label="People" className="sidebar">` and `<section className="content-area">`
+  with `<Outlet />`. The nav has one `NavLink` per person: `to={`/people/${p.id}`}`,
+  `key={p.id}`, `className={({ isActive }) => (isActive ? 'active-link' : 'link')}`.
+  Deviation from slide 22: `<section>` instead of `<main>`, because `AppLayout` already
+  provides the page's only `<main>`.
+- Grid: `grid-template-columns: minmax(280px, 1fr) 2fr`, collapsing to one column below 40rem.
+- `src/pages/PersonDetail.jsx`: **default export** `PersonDetail({ people })`. This replaces the
+  Exercise 1.1 version (no props). `useParams()` -> `people.find((p) => p.id === id)`.
+  Found -> `<dl>` with Name and Role (`<dt>`/`<dd>`). Missing ->
+  `<p role="alert">404: Person Not Found</p>`. Both use the skeleton's box (CLS = 0).
+- `src/App.jsx`: route `people` -> `PeopleLayout`, child `:id` -> lazy `PersonDetail` inside
+  `<Suspense>`. `AppLayout` gets a People link (no `end`, so it stays active on `/people/:id`).
+- Commits (slide 12): `feat: router layout`, `feat: detail route handling`.
+- Acceptance: no console warnings; unknown id shows the 404 inside the layout.
+
