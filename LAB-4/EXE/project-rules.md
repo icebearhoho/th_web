@@ -27,36 +27,36 @@
 11. SECURITY: HTTPS only, no `dangerouslySetInnerHTML`. No secrets in source; use
     `process.env` and commit only `.env.example`.
 12. BUTTONS: always `type="button"` unless it submits a form.
+13. SCOPE: implement only what the exercise slide asks for. No extra pages, routes,
+    components, data or styling beyond it. Anything carried over from an earlier exercise
+    stays only if that exercise's tests need it.
 
 ## Contracts
 
-### Exercise 1.1 — lazy PersonDetail route
-- `src/data/people.js`: `people: Array<{ id: string, name: string, role: string, age: number, iq: number }>`.
-  Ids are stable strings (`'sp-1'` ...).
-- `src/pages/PersonDetail.jsx`: **default export** `PersonDetail({ people })`.
-  Reads `:id` with `useParams()`. Found -> `<dl>` with Name, Role, Age, IQ.
-  Not found -> `<p role="alert">404: Person Not Found</p>`. Never throws.
+### Exercise 1.1 — lazy PersonDetail route (slide 9 scope only)
+- `src/pages/PersonDetail.jsx`: **default export** `PersonDetail()`, no props.
+  Renders `<section>` with an `<h1>Person Detail</h1>`, sized by
+  `min-height: var(--detail-min-height)`.
 - `src/components/PersonDetailSkeleton.jsx`: named export. `aria-busy="true"`,
   `aria-live="polite"`, hidden text "Loading person details…". Same box as the real view
   (`min-height: var(--detail-min-height)`, padding, border) so CLS = 0.
 - `src/App.jsx`: `const PersonDetail = lazy(() => import('./pages/PersonDetail.jsx'))` at module
   level. Route `/people/:id` wraps it in `<Suspense fallback={<PersonDetailSkeleton />}>`.
+- Out of scope: people data, `useParams` lookup, `<dl>` fields, 404 for an unknown id.
+  They belong to Exercise 1.2.2 (slide 22).
 - Acceptance: `PersonDetail` is a separate JS chunk in `npm run build`; CLS = 0 on a direct
   load of `/people/sp-1`.
 
-### Exercise 1.2 / 1.2.1 — Router v7 layout
-- `src/components/AppLayout.jsx`: named export `AppLayout`. Returns a Fragment with
-  `<header>` (h1 + `<nav aria-label="Main">`) and `<main>` containing `<Outlet />`.
-- Nav links are `NavLink` with a `to` prop and
-  `className={({ isActive }) => (isActive ? 'active-link' : 'link')}`. Home uses `end`.
+### Exercise 1.2 / 1.2.1 — Router v7 layout (slide 10 scope only)
+- `src/components/AppLayout.jsx`: named export `AppLayout`. Returns a Fragment with a `<nav>`
+  (two `NavLink`s: Home with `end`, About) and `<main>` containing `<Outlet />`.
+- Nav links: `NavLink` with a `to` prop and
+  `className={({ isActive }) => (isActive ? 'active' : '')}`.
   NavLink sets `aria-current="page"` itself.
-- `src/pages/Home.jsx`, `About.jsx`, `NotFound.jsx`: named exports.
-  `Home({ people })` shows "Select a person." and one `Link` per person.
-  `NotFound` renders `<p role="alert">404: Page Not Found</p>`.
+- `src/pages/Home.jsx`, `About.jsx`: named exports, each only an `<h1>`.
 - `src/App.jsx`: contains only `<Routes>`. Layout route `path="/"` with
-  `element={<AppLayout />}` and children: index -> Home, `about` -> About,
-  `people/:id` -> lazy PersonDetail inside Suspense (the layout stays mounted while the
-  chunk loads), `*` -> NotFound.
+  `element={<AppLayout />}` and children: index -> Home, `about` -> About, and
+  `people/:id` -> lazy PersonDetail inside Suspense (carried over from 1.1).
 - `src/main.jsx` owns `<BrowserRouter>`; tests use `<MemoryRouter>`.
-- Acceptance: only the current NavLink has `aria-current="page"`; the layout also wraps the
-  404 route; no console warnings.
+- Out of scope: people list, catch-all 404 route, header.
+- Acceptance: only the current NavLink has `aria-current="page"`; no console warnings.
