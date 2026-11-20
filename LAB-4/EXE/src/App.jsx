@@ -1,7 +1,9 @@
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppLayout } from './components/AppLayout.jsx';
+import PeopleLayout from './components/PeopleLayout.jsx';
 import { PersonDetailSkeleton } from './components/PersonDetailSkeleton.jsx';
+import { people } from './data/people.js';
 import { About } from './pages/About.jsx';
 import { Home } from './pages/Home.jsx';
 
@@ -14,14 +16,16 @@ export function App() {
       <Route path="/" element={<AppLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route
-          path="people/:id"
-          element={
-            <Suspense fallback={<PersonDetailSkeleton />}>
-              <PersonDetail />
-            </Suspense>
-          }
-        />
+        <Route path="people" element={<PeopleLayout people={people} />}>
+          <Route
+            path=":id"
+            element={
+              <Suspense fallback={<PersonDetailSkeleton />}>
+                <PersonDetail people={people} />
+              </Suspense>
+            }
+          />
+        </Route>
       </Route>
     </Routes>
   );

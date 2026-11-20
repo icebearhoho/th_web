@@ -11,6 +11,10 @@ export function AppLayout() {
         <NavLink to="/" end className={linkClass}>
           Home
         </NavLink>
+        {/* no `end`: stays active on /people/:id */}
+        <NavLink to="/people" className={linkClass}>
+          People
+        </NavLink>
         <NavLink to="/about" className={linkClass}>
           About
         </NavLink>
