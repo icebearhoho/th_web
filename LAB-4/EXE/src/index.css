@@ -24,6 +24,7 @@ body {
   margin: 0;
 }
 
+header,
 main {
   max-width: 40rem;
   margin: 0 auto;
@@ -31,5 +32,28 @@ main {
 }
 
 h1 {
+  margin: 0 0 0.5rem;
   color: var(--text-h);
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.link,
+.active-link {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--border);
+}
+
+.active-link {
+  background: var(--border);
+  font-weight: 600;
 }
