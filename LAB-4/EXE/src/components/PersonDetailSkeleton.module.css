@@ -1,0 +1,51 @@
+.skeleton {
+  box-sizing: border-box;
+  min-height: var(--detail-min-height);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.bar {
+  display: block;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--border);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.bar:nth-of-type(2) {
+  width: 70%;
+}
+
+.bar:nth-of-type(3) {
+  width: 40%;
+}
+
+.bar:nth-of-type(4) {
+  width: 55%;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
