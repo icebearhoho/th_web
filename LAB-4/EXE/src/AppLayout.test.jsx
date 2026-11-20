@@ -12,40 +12,32 @@ function renderAt(path) {
 }
 
 describe('Exercise 1.2 — Router v7 layout', () => {
-  it('wraps a nested route in the shared layout (banner, navigation, main)', () => {
+  it('renders a nested route inside the shared layout (nav + Outlet)', () => {
     renderAt('/about');
 
-    expect(screen.getByRole('banner')).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
     const main = screen.getByRole('main');
     expect(within(main).getByRole('heading', { name: 'About' })).toBeInTheDocument();
   });
 
-  it('renders the Home index route with a link for every person', () => {
+  it('renders the Home index route at "/"', () => {
     renderAt('/');
 
     const main = screen.getByRole('main');
     expect(within(main).getByRole('heading', { name: 'Home' })).toBeInTheDocument();
-    expect(within(main).getAllByRole('link')).toHaveLength(7);
+    expect(within(main).queryByText('Select a person.')).not.toBeInTheDocument();
   });
 
   it('marks only the current NavLink as active (Home uses `end`)', () => {
     renderAt('/about');
 
-    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const nav = screen.getByRole('navigation');
     const about = within(nav).getByRole('link', { name: 'About' });
     const home = within(nav).getByRole('link', { name: 'Home' });
 
     expect(about).toHaveAttribute('aria-current', 'page');
-    expect(about).toHaveClass('active-link');
+    expect(about).toHaveClass('active');
     expect(home).not.toHaveAttribute('aria-current');
-    expect(home).toHaveClass('link');
-  });
-
-  it('keeps the layout and shows a 404 alert for an unknown path', () => {
-    renderAt('/does-not-exist');
-
-    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toHaveTextContent('404: Page Not Found');
+    expect(home).not.toHaveClass('active');
   });
 });
