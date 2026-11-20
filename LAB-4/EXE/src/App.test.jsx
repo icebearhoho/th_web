@@ -21,7 +21,8 @@ describe('Exercise 1.1 — lazy PersonDetail route', () => {
     expect(skeleton).toHaveAttribute('aria-busy', 'true');
     expect(skeleton).toHaveAttribute('aria-live', 'polite');
 
-    expect(await screen.findByRole('heading', { name: 'Person Detail' })).toBeInTheDocument();
+    const name = await screen.findByText('Name');
+    expect(name.nextElementSibling).toHaveTextContent('Johann Goethe');
     expect(screen.queryByText('Loading person details…')).not.toBeInTheDocument();
   });
 
