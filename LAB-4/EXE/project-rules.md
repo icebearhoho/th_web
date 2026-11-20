@@ -13,7 +13,7 @@
    Tests: Vitest + React Testing Library. Every feature starts with a failing `test:` commit.
 5. ROUTING: `React.lazy` is declared at module level (never inside a component).
    Every lazy route sits inside `<Suspense>`. Layouts render children with `<Outlet />`.
-   Active links use `NavLink className={({ isActive }) => ...}`.
+   Active links use `NavLink className={({ isActive }) => ...}`; a NavLink to `/` must use `end`.
    IDs come from `useParams()`; a missing record renders an explicit 404 (`role="alert"`).
 6. ZERO LAYOUT SHIFT: skeleton fallbacks have the same dimensions as the real content (CLS = 0).
    Loading UI carries `aria-busy="true"` and `aria-live="polite"`.
@@ -41,6 +41,22 @@
   (`min-height: var(--detail-min-height)`, padding, border) so CLS = 0.
 - `src/App.jsx`: `const PersonDetail = lazy(() => import('./pages/PersonDetail.jsx'))` at module
   level. Route `/people/:id` wraps it in `<Suspense fallback={<PersonDetailSkeleton />}>`.
-  `/` shows a prompt, `*` shows a 404 alert.
 - Acceptance: `PersonDetail` is a separate JS chunk in `npm run build`; CLS = 0 on a direct
   load of `/people/sp-1`.
+
+### Exercise 1.2 / 1.2.1 — Router v7 layout
+- `src/components/AppLayout.jsx`: named export `AppLayout`. Returns a Fragment with
+  `<header>` (h1 + `<nav aria-label="Main">`) and `<main>` containing `<Outlet />`.
+- Nav links are `NavLink` with a `to` prop and
+  `className={({ isActive }) => (isActive ? 'active-link' : 'link')}`. Home uses `end`.
+  NavLink sets `aria-current="page"` itself.
+- `src/pages/Home.jsx`, `About.jsx`, `NotFound.jsx`: named exports.
+  `Home({ people })` shows "Select a person." and one `Link` per person.
+  `NotFound` renders `<p role="alert">404: Page Not Found</p>`.
+- `src/App.jsx`: contains only `<Routes>`. Layout route `path="/"` with
+  `element={<AppLayout />}` and children: index -> Home, `about` -> About,
+  `people/:id` -> lazy PersonDetail inside Suspense (the layout stays mounted while the
+  chunk loads), `*` -> NotFound.
+- `src/main.jsx` owns `<BrowserRouter>`; tests use `<MemoryRouter>`.
+- Acceptance: only the current NavLink has `aria-current="page"`; the layout also wraps the
+  404 route; no console warnings.
