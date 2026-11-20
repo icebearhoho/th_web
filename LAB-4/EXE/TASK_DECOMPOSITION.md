@@ -33,7 +33,7 @@
 - Commit: `docs(ex1.2): narrow contracts to slide scope`
 - Commit: `test(ex1.2): align tests with slide scope`
 - Commit: `refactor(ex1.2): trim code to slide 9 and 10 scope`
-- [ ] 1.2.4 AI audit entry: Router v5 `<Switch>` failure reproduced and reverted
+- [x] 1.2.4 AI audit entry: Router v5 `<Switch>` failure reproduced and reverted
 - Commit: `docs(audit): add Router v5 Switch failure`
 
 ## Exercise 1.2.2 — Master-detail (Sprint 1)
