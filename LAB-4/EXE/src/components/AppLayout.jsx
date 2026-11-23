@@ -15,6 +15,9 @@ export function AppLayout() {
         <NavLink to="/people" className={linkClass}>
           People
         </NavLink>
+        <NavLink to="/form" className={linkClass}>
+          Form
+        </NavLink>
         <NavLink to="/about" className={linkClass}>
           About
         </NavLink>
