@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FormContext } from './FormContext.js';
+import { InputField } from './InputField.jsx';
 import { validateForm } from './validateForm.js';
 
 const initialValues = { name: '', email: '', subject: '' };
@@ -29,6 +30,9 @@ export const SimpleForm = () => {
       <section aria-labelledby="form-title">
         <h1 id="form-title">Contact form</h1>
         <form noValidate onSubmit={handleSubmit}>
+          <InputField name="name" label="Name" autoComplete="name" />
+          <InputField name="email" label="Email" type="email" autoComplete="email" />
+          <InputField name="subject" label="Subject" />
           <button type="submit">Submit</button>
         </form>
       </section>
