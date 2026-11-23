@@ -39,16 +39,20 @@
 ## Exercise 1.2.2 — Master-detail (Sprint 1)
 - [x] S1.0 Contract in project-rules.md + WBS update
 - Commit: `docs: define Exercise 1.2.2 contract`
-- [ ] S1.1 Failing tests for sidebar, active link, detail `<dl>` and 404
+- [x] S1.1 Failing tests for sidebar, active link, detail `<dl>` and 404
 - Commit: `test(ex1.2.2): add failing tests for master-detail`
-- [ ] 1.2.2a PeopleLayout (sidebar NavLinks + Outlet), CSS Grid `minmax(280px, 1fr) 2fr`,
+- [x] 1.2.2a PeopleLayout (sidebar NavLinks + Outlet), CSS Grid `minmax(280px, 1fr) 2fr`,
   people data comes back here
 - Commit: `feat: router layout`
-- [ ] 1.2.2b PersonDetail via useParams + people.find() + 404 + `<dl>`
+- [x] 1.2.2b PersonDetail via useParams + people.find() + 404 + `<dl>`
 - Commit: `feat: detail route handling`
 
 ## Exercise 1.3 — Synchronous validation (Sprint 2)
-- [ ] 1.3.1 FormContext + useFormContext, SimpleForm derives errors in render (zero useEffect)
+- [x] S2.0 Contract in project-rules.md + WBS update (also ticks the finished Sprint 1 tasks)
+- Commit: `docs: define Exercise 1.3 contract`
+- [ ] S2.1 Failing tests for validateForm and the form engine
+- Commit: `test(ex1.3): add failing tests for form engine`
+- [ ] 1.3.1 validateForm + FormContext + SimpleForm derives errors in render (zero useEffect), /form route
 - Commit: `feat: form context`
 - [ ] 1.3.2 InputField with useId, aria-invalid, aria-describedby
 - Commit: `feat: input field validation`

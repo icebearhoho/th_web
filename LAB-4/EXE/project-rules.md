@@ -81,3 +81,34 @@
 - Commits (slide 12): `feat: router layout`, `feat: detail route handling`.
 - Acceptance: no console warnings; unknown id shows the 404 inside the layout.
 
+### Exercise 1.3 — Synchronous validation engine (Sprint 2, slides 13, 14, 15, 23, 24, 25)
+- The slides name no fields or rules, so the form is ours: `name` (required), `email`
+  (required, valid format), `subject` (required, at least 5 characters).
+- `src/form/validateForm.js`: `validateForm(values) -> { [field]: message }`. One pure function over
+  **all** values (so cross-field rules can be added later), never mutates `values`, treats
+  whitespace-only as empty. Returns `{}` when valid.
+- `src/form/FormContext.js`: plain JS (no JSX). Exports `FormContext = createContext(null)` and
+  `useFormContext()`. The context value is `{ values, errors, handleChange }`.
+- `src/form/SimpleForm.jsx`: named export. State: `values`, `submitted`, `result`.
+  `errors = validateForm(values)` is computed **during render**; zero `useEffect`.
+  The context receives `errors` only after the first submit attempt, so the page does not load
+  full of red errors. Valid submit stores a snapshot of `values` in `result`.
+  `<form noValidate>`, `<button type="submit">`.
+- `src/form/InputField.jsx`: named export `InputField({ name, label, ...props })`. Reads
+  `values`, `errors` and `handleChange` from `useFormContext()`. `useId()` **per field**:
+  `<label htmlFor>`, `aria-invalid={!!error}`, `aria-describedby` -> the error element
+  (`role="alert"`) only while there is an error. `...props` is spread onto `<input>`.
+- `src/form/ShowData.jsx`: named export `ShowData({ data })`. `<dl>` with a `<div>` per row
+  holding `<dt>` (key) and `<dd>` (`String(value)`). Shown in a `<section aria-label="Submitted data">`
+  only after a valid submit.
+- Route `form` -> `SimpleForm` inside `AppLayout`, plus a Form link in the nav.
+- Deviations from the slides: slide 25 passes `error` as a prop, but slide 15 asks for context
+  contracts, so `InputField` reads the context; slide 14 calls `useId()` once in the provider,
+  which would give every field the same id, so it is called in each field; slide 25 never
+  spreads `...props`; slide 24 puts JSX in `FormContext.js`. The `autoScrollToError` effect from
+  slide 13 is not reimplemented (not asked for).
+- Commits (slide 15): `feat: form context`, `feat: input field validation`,
+  `feat: inspector output`.
+- Acceptance: no `useEffect` in `src/form/`; no console warnings; errors update on the same
+  keystroke.
+
