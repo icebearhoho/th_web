@@ -50,11 +50,11 @@
 ## Exercise 1.3 — Synchronous validation (Sprint 2)
 - [x] S2.0 Contract in project-rules.md + WBS update (also ticks the finished Sprint 1 tasks)
 - Commit: `docs: define Exercise 1.3 contract`
-- [ ] S2.1 Failing tests for validateForm and the form engine
+- [x] S2.1 Failing tests for validateForm and the form engine
 - Commit: `test(ex1.3): add failing tests for form engine`
-- [ ] 1.3.1 validateForm + FormContext + SimpleForm derives errors in render (zero useEffect), /form route
+- [x] 1.3.1 validateForm + FormContext + SimpleForm derives errors in render (zero useEffect), /form route
 - Commit: `feat: form context`
-- [ ] 1.3.2 InputField with useId, aria-invalid, aria-describedby
+- [x] 1.3.2 InputField with useId, aria-invalid, aria-describedby
 - Commit: `feat: input field validation`
-- [ ] 1.3.3 ShowData `<dl>` inspector on valid submit
+- [x] 1.3.3 ShowData `<dl>` inspector on valid submit
 - Commit: `feat: inspector output`

@@ -99,8 +99,8 @@
   `<label htmlFor>`, `aria-invalid={!!error}`, `aria-describedby` -> the error element
   (`role="alert"`) only while there is an error. `...props` is spread onto `<input>`.
 - `src/form/ShowData.jsx`: named export `ShowData({ data })`. `<dl>` with a `<div>` per row
-  holding `<dt>` (key) and `<dd>` (`String(value)`). Shown in a `<section aria-label="Submitted data">`
-  only after a valid submit.
+  holding `<dt>` (key) and `<dd>` (`String(value)`). Shown in a `<section aria-labelledby>` with an
+  `<h2>Submitted data</h2>` only after a valid submit.
 - Route `form` -> `SimpleForm` inside `AppLayout`, plus a Form link in the nav.
 - Deviations from the slides: slide 25 passes `error` as a prop, but slide 15 asks for context
   contracts, so `InputField` reads the context; slide 14 calls `useId()` once in the provider,
