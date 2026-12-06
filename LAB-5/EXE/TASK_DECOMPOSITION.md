@@ -7,6 +7,7 @@
 - Commit: `docs: add lab5 governance files`
 
 ## Exercise 0.1 — Pure useReducer & Split Context (slide 7, contract slide 23)
-- [ ] 0.1.1 Contract in project-rules.md
-- [ ] 0.1.2 Failing tests for appReducer and the split providers
-- [ ] 0.1.3 Implement appReducer + AppProvider (State / Dispatch contexts)
+- [x] 0.1.1 Failing tests for appReducer and the split providers
+- Commit: `test(ex0.1): add failing tests for appReducer and split context`
+- [ ] 0.1.2 Implement appReducer + AppContext + AppProvider (State / Dispatch contexts)
+- Commit: `feat(ex0.1): pure appReducer and split AppProvider`

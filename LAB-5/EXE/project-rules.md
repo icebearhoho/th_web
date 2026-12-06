@@ -21,10 +21,7 @@
    semantic element exists; touch targets are at least 44x44px.
 9. SECURITY: no secrets in source. Keys come from `import.meta.env.VITE_*` (client) or
    `process.env` (server). Commit only `.env.example`.
-10. CONTRACT-FIRST LOOP: [1] contract -> [2] failing test -> [3] minimal implementation ->
-    [4] refactor. Every commit has one scope and a conventional message.
+10. TEST-FIRST LOOP: [1] failing test -> [2] minimal implementation -> [3] refactor.
+    Every commit has one scope and a conventional message.
 11. SCOPE: implement only what the exercise slide asks for. No extra pages, routes,
     components, data or styling beyond it.
-
-## Contracts
-_Each exercise adds its contract here before its tests are written._
