@@ -11,3 +11,9 @@
 - Commit: `test(ex0.1): add failing tests for appReducer and split context`
 - [x] 0.1.2 Implement appReducer + AppContext + AppProvider (State / Dispatch contexts)
 - Commit: `feat(ex0.1): pure appReducer and split AppProvider`
+
+## Exercise 0.2 — Zero-Effect Pagination & Container Queries (slide 8, snippet slide 23)
+- [x] 0.2.1 Failing tests for EvidenceGrid (derived slice, totalPages, page buttons, keys, no useEffect)
+- Commit: `test(ex0.2): add failing tests for derived EvidenceGrid pagination`
+- [ ] 0.2.2 Implement EvidenceCard + EvidenceGrid + CSS module (100dvh, @container, 44x44 targets)
+- Commit: `feat(ex0.2): zero-effect derived pagination grid`
