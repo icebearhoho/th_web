@@ -27,4 +27,4 @@
 - Commit: `test(s1): add failing tests for evidence dashboard shell`
 - [x] S1.4 Shell: index.html, main.jsx, App, ThemeToggle, EvidenceSection, evidence data, CSS
 - Commit: `feat(s1): responsive evidence dashboard shell`
-- [ ] S1.5 Manual check: React DevTools Profiler, ThemeToggle does not render on page shift
+- [x] S1.5 Manual check: React DevTools Profiler, ThemeToggle does not render on page shift
