@@ -21,7 +21,7 @@
 ## Sprint 1 — #JusticeForHimassTanVuu Evidence Dashboard Shell (slide 9)
 - [x] S1.1 Failing test: currentPage + SET_PAGE in appReducer (page state lives in the provider)
 - Commit: `test(s1): add failing test for SET_PAGE in appReducer`
-- [ ] S1.2 Implement currentPage + SET_PAGE
+- [x] S1.2 Implement currentPage + SET_PAGE
 - Commit: `feat(s1): add currentPage and SET_PAGE to appReducer`
 - [ ] S1.3 Shell: index.html, main.jsx, App, ThemeToggle, evidence data, CSS; Profiler check
 - Commit: `feat(s1): responsive evidence dashboard shell`
