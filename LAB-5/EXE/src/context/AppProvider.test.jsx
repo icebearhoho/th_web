@@ -1,15 +1,18 @@
+import { useEffect } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppDispatch, useAppState } from './AppContext.js';
 import { AppProvider } from './AppProvider.jsx';
 
-let controlsRenders = 0;
-let readerRenders = 0;
+const controlsCommitted = vi.fn();
+const readerCommitted = vi.fn();
 
 // Dispatch-only consumer: must not re-render when state changes.
 function Controls() {
   const dispatch = useAppDispatch();
-  controlsRenders += 1;
+  useEffect(() => {
+    controlsCommitted(); // no deps: runs after every committed render
+  });
   return (
     <button type="button" onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
       Toggle theme
@@ -20,7 +23,9 @@ function Controls() {
 // State consumer: re-renders on every state change.
 function Reader() {
   const { theme, activeTab } = useAppState();
-  readerRenders += 1;
+  useEffect(() => {
+    readerCommitted();
+  });
   return <output>{`${theme}:${activeTab}`}</output>;
 }
 
@@ -33,8 +38,8 @@ const renderApp = () =>
   );
 
 beforeEach(() => {
-  controlsRenders = 0;
-  readerRenders = 0;
+  controlsCommitted.mockClear();
+  readerCommitted.mockClear();
 });
 
 afterEach(() => {
@@ -63,8 +68,8 @@ describe('AppProvider', () => {
   it('does not re-render a dispatch-only consumer when state changes', () => {
     renderApp();
     fireEvent.click(screen.getByRole('button', { name: 'Toggle theme' }));
-    expect(readerRenders).toBe(2);
-    expect(controlsRenders).toBe(1);
+    expect(readerCommitted).toHaveBeenCalledTimes(2); // mount + update
+    expect(controlsCommitted).toHaveBeenCalledTimes(1); // mount only
   });
 
   it('throws when the hooks are used outside the provider', () => {
