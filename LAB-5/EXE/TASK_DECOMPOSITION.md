@@ -28,3 +28,9 @@
 - [x] S1.4 Shell: index.html, main.jsx, App, ThemeToggle, EvidenceSection, evidence data, CSS
 - Commit: `feat(s1): responsive evidence dashboard shell`
 - [x] S1.5 Manual check: React DevTools Profiler, ThemeToggle does not render on page shift
+
+## Exercise 1.1 — 60fps Vertical Reels & IntersectionObserver (slide 10, contract slide 24)
+- [x] 1.1.1 Failing tests: ReelCard (observer, play/pause, consent-free autoplay catch, toggle button), ReelsFeed, Reels.css contract
+- Commit: `test(ex1.1): add failing tests for ReelCard and ReelsFeed`
+- [ ] 1.1.2 Implement ReelCard, ReelsFeed, Reels.css, reels data
+- Commit: `feat(ex1.1): 60fps vertical reels with IntersectionObserver`
