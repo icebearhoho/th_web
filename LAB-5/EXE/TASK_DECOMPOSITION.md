@@ -25,6 +25,6 @@
 - Commit: `feat(s1): add currentPage and SET_PAGE to appReducer`
 - [x] S1.3 Failing tests for the shell (App: grid, paging, theme; ThemeToggle reads dispatch only)
 - Commit: `test(s1): add failing tests for evidence dashboard shell`
-- [ ] S1.4 Shell: index.html, main.jsx, App, ThemeToggle, EvidenceSection, evidence data, CSS
+- [x] S1.4 Shell: index.html, main.jsx, App, ThemeToggle, EvidenceSection, evidence data, CSS
 - Commit: `feat(s1): responsive evidence dashboard shell`
 - [ ] S1.5 Manual check: React DevTools Profiler, ThemeToggle does not render on page shift
