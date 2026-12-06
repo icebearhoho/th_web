@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import css from '../styles/Reels.css?raw';
 import { ReelsFeed } from './ReelsFeed.jsx';
+
+// Vitest turns imported CSS into an empty string, so read the stylesheet from disk.
+const css = readFileSync(resolve(process.cwd(), 'src/styles/Reels.css'), 'utf8');
 
 const reels = [
   { _id: 'reel-1', title: 'Himass handcam POV 01', videoUrl: 'https://example.com/1.mp4' },
