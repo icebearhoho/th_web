@@ -53,3 +53,15 @@
 - Commit: `feat(sprint2): reels tab loading real reels, plus atomic stress script`
 - [x] S2.5 Verification: 50 simultaneous PATCHes took the count from 18 to 68 with unique counts (npm run stress)
 - [ ] S2.6 Verification: auto-pause while scrolling quickly between two reels (needs a second reel in Atlas)
+## Exercise 2.1 — Killing the WebSocket Leak & Firebase v10+ (slide 13, contract slide 26)
+- [x] 2.1.1 Failing tests: useRealtimeRoom (strict [roomId], teardown order, no stale closure) and firebase.js (modular imports, env config)
+- Commit: `test(ex2.1): add failing tests for useRealtimeRoom and firebase v10 modular auth`
+- [x] 2.1.2 Implement src/hooks/useRealtimeRoom.js and src/lib/firebase.js (+ pusher-js, firebase deps)
+- Commit: `feat(ex2.1): leak-free useRealtimeRoom hook and firebase v10 modular auth`
+
+## Exercise 2.2 — Change Streams & Token-Verified API (slide 14, contract slides 27 and 32)
+- [x] 2.2.1 Failing tests: Message schema, change stream, verifyFirebaseToken, guarded POST route
+- Commit: `test(ex2.2): add failing tests for Message schema, change stream and token guard`
+- [x] 2.2.2 Implement Message model, changeStream, pusher, middleware, route, server wiring
+- Commit: `feat(ex2.2): message schema, insert change stream to pusher, firebase token guard`
+- [ ] 2.2.3 Live check: insert into MongoDB, event arrives through Pusher; POST without token returns 401
