@@ -65,3 +65,29 @@
 - [x] 2.2.2 Implement Message model, changeStream, pusher, middleware, route, server wiring
 - Commit: `feat(ex2.2): message schema, insert change stream to pusher, firebase token guard`
 - [x] 2.2.3 Live check: a MongoDB insert reached a Pusher listener (no senderUid in the payload); POST without a token and with a forged token both return 401
+
+## Exercise 3.1 — Read-Only WebMCP Tool (slide 15, contract slide 27)
+- [x] 3.1.1 Failing tests: webmcp compat layer, useEvidenceMcp hook, queryClips (read-only searchEvidenceClips)
+- Commit: `test(ex3.1): add failing tests for read-only searchEvidenceClips webmcp tool`
+- [x] 3.1.2 Implement src/lib/webmcp.js, src/hooks/useEvidenceMcp.js, queryClips, App wiring
+- Commit: `feat(ex3.1): read-only searchEvidenceClips tool with webmcp compat layer`
+
+## Exercise 3.2 — Consent-Gated Agent Tool, Rate Limits & llms.txt (slide 16)
+- [x] 3.2.1 Failing tests: sendSupportMessage behind requestUserInteraction consent (fail-closed)
+- Commit: `test(ex3.2): add failing tests for sendSupportMessage consent gate`
+- [x] 3.2.2 Implement src/mcp/sendSupportMessage.js, src/hooks/useSupportMessageMcp.js, src/api/messages.js
+- Commit: `feat(ex3.2): sendSupportMessage tool behind a human consent gate`
+- [x] 3.2.3 Failing tests: per-route rate limits (read 120, endorse 100, message 10 per minute) and public/llms.txt
+- Commit: `test(ex3.2): tests for per-route rate limits and llms.txt, add express-rate-limit`
+- [x] 3.2.4 Implement server/rateLimit.js, createApp({ limits }), public/llms.txt
+- Commit: `feat(ex3.2): per-route rate limits and public/llms.txt`
+- [x] 3.2.5 Failing tests then implementation: lucide-react icons replace glyphs in ReelCard
+- Commit: `test(ex3.2): add failing tests for lucide-react icons` then `feat(ex3.2): replace glyph icons with lucide-react`
+
+## Sprint 3 — Real-Time Agentic Web Chat Workspace (slide 17, contract slides 26-27)
+- [ ] S3.1 Failing tests: messages in appReducer (APPEND_MESSAGE with _id dedupe, CLEAR_MESSAGES)
+- [ ] S3.2 Implement the reducer actions
+- [ ] S3.3 Failing tests: ChatWorkspace (sign-in, room, message list with aria-live="polite", composer, realtime hook wiring)
+- [ ] S3.4 Implement ChatWorkspace, Chat tab, App wiring
+- [ ] S3.5 Verification: 1 WebSocket in DevTools Network WS across 10 messages
+- [ ] S3.6 Verification: agent-initiated message waits for approval, then appears in the chat

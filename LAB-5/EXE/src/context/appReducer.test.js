@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { appReducer, initialState } from './appReducer.js';
 
 describe('appReducer', () => {
-  it('starts on the dark theme, reels tab and page 1', () => {
-    expect(initialState).toEqual({ theme: 'dark', activeTab: 'reels', currentPage: 1 });
+  it('starts on the dark theme, reels tab, page 1 and an empty chat', () => {
+    expect(initialState).toEqual({
+      theme: 'dark',
+      activeTab: 'reels',
+      currentPage: 1,
+      messages: [],
+    });
   });
 
   it('TOGGLE_THEME flips dark to light and back', () => {
@@ -42,5 +47,43 @@ describe('appReducer', () => {
 
   it('returns the same state object for an unknown action', () => {
     expect(appReducer(initialState, { type: 'UNKNOWN' })).toBe(initialState);
+  });
+
+  describe('APPEND_MESSAGE', () => {
+    const first = { _id: 'm1', text: 'hello', senderName: 'Ana', createdAt: '2026-12-07T10:00:00Z' };
+    const second = { _id: 'm2', text: 'again', senderName: 'Bao', createdAt: '2026-12-07T10:01:00Z' };
+
+    it('adds the payload to the end of messages and keeps the rest', () => {
+      const one = appReducer(initialState, { type: 'APPEND_MESSAGE', payload: first });
+      const two = appReducer(one, { type: 'APPEND_MESSAGE', payload: second });
+      expect(two.messages).toEqual([first, second]);
+      expect(two.theme).toBe('dark');
+      expect(two.activeTab).toBe('reels');
+    });
+
+    it('does not mutate the previous state or its array', () => {
+      const frozen = Object.freeze({ ...initialState, messages: Object.freeze([first]) });
+      const next = appReducer(frozen, { type: 'APPEND_MESSAGE', payload: second });
+      expect(next).not.toBe(frozen);
+      expect(next.messages).not.toBe(frozen.messages);
+      expect(frozen.messages).toEqual([first]);
+    });
+
+    it('ignores a message whose _id is already stored (a re-delivered broadcast)', () => {
+      const one = appReducer(initialState, { type: 'APPEND_MESSAGE', payload: first });
+      const again = appReducer(one, { type: 'APPEND_MESSAGE', payload: { ...first } });
+      expect(again).toBe(one);
+      expect(again.messages).toHaveLength(1);
+    });
+  });
+
+  describe('CLEAR_MESSAGES', () => {
+    it('empties the chat, so switching rooms never shows the old room', () => {
+      const withOne = appReducer(initialState, {
+        type: 'APPEND_MESSAGE',
+        payload: { _id: 'm1', text: 'hello' },
+      });
+      expect(appReducer(withOne, { type: 'CLEAR_MESSAGES' }).messages).toEqual([]);
+    });
   });
 });
