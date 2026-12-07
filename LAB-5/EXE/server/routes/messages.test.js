@@ -141,3 +141,17 @@ describe('messages route source rules', () => {
     expect(read('server/routes/messages.js')).not.toMatch(/\btry\b/);
   });
 });
+
+describe('malformed requests', () => {
+  it('answers 400, not 500, when the JSON body cannot be parsed', async () => {
+    const res = await fetch(`${baseUrl}/api/v2/rooms/lobby/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{"text": ',
+    });
+
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: 'Invalid JSON body' });
+    expect(Message.create).not.toHaveBeenCalled();
+  });
+});
