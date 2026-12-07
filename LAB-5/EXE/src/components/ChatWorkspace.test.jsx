@@ -107,11 +107,22 @@ describe('ChatWorkspace: signed out', () => {
     expect(screen.getByRole('log', { name: 'Chat messages' })).toBeInTheDocument();
   });
 
-  it('starts the Google popup when the button is clicked', () => {
+  it('starts the Google popup when the button is clicked (Firebase loads on demand)', async () => {
     vi.mocked(signInWithGoogle).mockResolvedValue({});
     renderChat();
     fireEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));
-    expect(signInWithGoogle).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(signInWithGoogle).toHaveBeenCalledTimes(1));
+  });
+
+  it('shows an alert when the popup is closed or fails', async () => {
+    vi.mocked(signInWithGoogle).mockRejectedValue(new Error('popup closed'));
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Sign-in failed. Try again.');
+  });
+
+  it('never imports firebase statically, so importing the component starts nothing', () => {
+    expect(source).not.toMatch(/from '\.\.\/lib\/firebase\.js'/);
   });
 });
 

@@ -88,6 +88,6 @@
 - [x] S3.1 Failing tests: messages in appReducer (APPEND_MESSAGE with _id dedupe, CLEAR_MESSAGES)
 - [x] S3.2 Implement the reducer actions
 - [x] S3.3 Failing tests: useAuthUser hook, ChatWorkspace (realtime wiring, aria-live log, sign-in, composer, failure alert), Chat tab
-- [ ] S3.4 Implement ChatWorkspace, Chat tab, App wiring
+- [x] S3.4 Implement useAuthUser, ChatWorkspace, Chat.css, Chat tab
 - [ ] S3.5 Verification: 1 WebSocket in DevTools Network WS across 10 messages
 - [ ] S3.6 Verification: agent-initiated message waits for approval, then appears in the chat
