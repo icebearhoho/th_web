@@ -90,4 +90,4 @@
 - [x] S3.3 Failing tests: useAuthUser hook, ChatWorkspace (realtime wiring, aria-live log, sign-in, composer, failure alert), Chat tab
 - [x] S3.4 Implement useAuthUser, ChatWorkspace, Chat.css, Chat tab
 - [ ] S3.5 Verification: 1 WebSocket in DevTools Network WS across 10 messages
-- [ ] S3.6 Verification: agent-initiated message waits for approval, then appears in the chat
+- [ ] S3.6 Live approval check skipped: WebMCP is not in stable Chrome (needs the testing flag or Canary). Covered by unit tests: no request is sent before the human confirms, and the tool fails closed without a confirm channel
