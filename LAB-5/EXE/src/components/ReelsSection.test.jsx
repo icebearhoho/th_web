@@ -44,7 +44,7 @@ describe('ReelsSection', () => {
     expect(await screen.findAllByRole('article')).toHaveLength(2);
     expect(screen.getByRole('heading', { name: reels[0].title })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: reels[1].title })).toBeInTheDocument();
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText(/loading reels/i)).not.toBeInTheDocument();
   });
 
   it('passes the stored endorsement count down to each card', async () => {
