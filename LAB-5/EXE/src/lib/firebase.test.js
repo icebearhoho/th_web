@@ -19,6 +19,10 @@ vi.mock('firebase/auth', () => ({
 const source = readFileSync(resolve(process.cwd(), 'src/lib/firebase.js'), 'utf8');
 
 let firebase;
+// Vitest 5 clears mock call history before every test (clearMocks: true), so the
+// calls made while firebase.js loads are copied right after the import.
+let initCalls;
+let authCalls;
 
 beforeAll(async () => {
   vi.stubEnv('VITE_FIREBASE_API_KEY', 'test-api-key');
@@ -26,21 +30,26 @@ beforeAll(async () => {
   vi.stubEnv('VITE_FIREBASE_PROJECT_ID', 'test-project');
   vi.stubEnv('VITE_FIREBASE_APP_ID', 'test-app-id');
   firebase = await import('./firebase.js');
+  initCalls = [...vi.mocked(initializeApp).mock.calls];
+  authCalls = [...vi.mocked(getAuth).mock.calls];
 });
 
 describe('firebase.js (Firebase v10+ modular SDK)', () => {
   it('initializes the app once, with the config read from import.meta.env', () => {
-    expect(initializeApp).toHaveBeenCalledTimes(1);
-    expect(initializeApp).toHaveBeenCalledWith({
-      apiKey: 'test-api-key',
-      authDomain: 'test.firebaseapp.com',
-      projectId: 'test-project',
-      appId: 'test-app-id',
-    });
+    expect(initCalls).toEqual([
+      [
+        {
+          apiKey: 'test-api-key',
+          authDomain: 'test.firebaseapp.com',
+          projectId: 'test-project',
+          appId: 'test-app-id',
+        },
+      ],
+    ]);
   });
 
   it('exports auth from getAuth(app)', () => {
-    expect(getAuth).toHaveBeenCalledWith({ name: 'mock-app' });
+    expect(authCalls).toEqual([[{ name: 'mock-app' }]]);
     expect(firebase.auth).toEqual({ name: 'mock-auth' });
   });
 
