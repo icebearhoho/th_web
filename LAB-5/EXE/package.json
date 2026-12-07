@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "server": "node --env-file=.env server/server.js",
+    "stress": "node scripts/stress-endorse.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "test": "vitest run",

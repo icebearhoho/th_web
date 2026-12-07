@@ -58,3 +58,14 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.tab-list {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.tab-list [aria-selected='true'] {
+  font-weight: 700;
+  text-decoration: underline;
+}

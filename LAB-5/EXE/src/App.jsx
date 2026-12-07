@@ -1,4 +1,4 @@
-import { EvidenceSection } from './components/EvidenceSection.jsx';
+import { SectionTabs } from './components/SectionTabs.jsx';
 import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { AppProvider } from './context/AppProvider.jsx';
 
@@ -11,7 +11,7 @@ export function App() {
         <ThemeToggle />
       </header>
       <main>
-        <EvidenceSection />
+        <SectionTabs />
       </main>
     </AppProvider>
   );
