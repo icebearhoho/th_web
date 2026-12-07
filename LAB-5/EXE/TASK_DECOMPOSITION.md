@@ -85,8 +85,8 @@
 - Commit: `test(ex3.2): add failing tests for lucide-react icons` then `feat(ex3.2): replace glyph icons with lucide-react`
 
 ## Sprint 3 — Real-Time Agentic Web Chat Workspace (slide 17, contract slides 26-27)
-- [ ] S3.1 Failing tests: messages in appReducer (APPEND_MESSAGE with _id dedupe, CLEAR_MESSAGES)
-- [ ] S3.2 Implement the reducer actions
+- [x] S3.1 Failing tests: messages in appReducer (APPEND_MESSAGE with _id dedupe, CLEAR_MESSAGES)
+- [x] S3.2 Implement the reducer actions
 - [ ] S3.3 Failing tests: ChatWorkspace (sign-in, room, message list with aria-live="polite", composer, realtime hook wiring)
 - [ ] S3.4 Implement ChatWorkspace, Chat tab, App wiring
 - [ ] S3.5 Verification: 1 WebSocket in DevTools Network WS across 10 messages
