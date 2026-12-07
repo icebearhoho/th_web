@@ -1,9 +1,18 @@
 import express from 'express';
+import { createRateLimiters, LIMITS } from './rateLimit.js';
 import { messagesRouter } from './routes/messages.js';
 import { reelsRouter } from './routes/reels.js';
 
-export function createApp() {
+export function createApp({ limits = LIMITS } = {}) {
   const app = express();
+
+  // Limiters come first: a blocked request must cost nothing, so it is rejected
+  // before the body parser, the token check and MongoDB.
+  const limiters = createRateLimiters(limits);
+  app.get('/api/v2/reels', limiters.read);
+  app.patch('/api/v2/reels/:id/endorse', limiters.endorse);
+  app.post('/api/v2/rooms/:roomId/messages', limiters.message);
+
   app.use(express.json());
   app.use(reelsRouter);
   app.use(messagesRouter);
