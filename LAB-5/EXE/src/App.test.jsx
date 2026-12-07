@@ -6,6 +6,7 @@ import toggleSource from './components/ThemeToggle.jsx?raw';
 import { clips } from './data/evidence.js';
 
 vi.mock('./api/reels.js', () => ({ fetchReels: vi.fn(), endorseReel: vi.fn() }));
+vi.mock('./api/messages.js', () => ({ postMessageToApi: vi.fn() }));
 
 const reels = [
   { _id: 'reel-1', title: 'Himass handcam POV 01', videoUrl: 'https://example.com/1.mp4', endorsements: 3 },
@@ -115,19 +116,19 @@ describe('WebMCP (slide 15)', () => {
     delete document.modelContext;
   });
 
-  it('exposes searchEvidenceClips while the app is mounted and removes it on unmount', async () => {
+  it('exposes both agent tools while the app is mounted and removes them on unmount', async () => {
     const registerTool = vi.fn().mockResolvedValue(undefined);
     install({ registerTool });
 
     const { unmount } = render(<App />);
     await screen.findAllByRole('article');
 
-    expect(registerTool).toHaveBeenCalledTimes(1);
-    expect(registerTool.mock.calls[0][0].name).toBe('searchEvidenceClips');
+    const names = registerTool.mock.calls.map(([tool]) => tool.name).sort();
+    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage']);
 
-    const { signal } = registerTool.mock.calls[0][1];
+    const signals = registerTool.mock.calls.map(([, options]) => options.signal);
     unmount();
-    expect(signal.aborted).toBe(true);
+    expect(signals.every((signal) => signal.aborted)).toBe(true);
   });
 });
 
