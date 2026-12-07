@@ -6,7 +6,7 @@ import { createApp } from '../app.js';
 import { EvidenceReel } from '../models/EvidenceReel.js';
 
 vi.mock('../models/EvidenceReel.js', () => ({
-  EvidenceReel: { findByIdAndUpdate: vi.fn() },
+  EvidenceReel: { findByIdAndUpdate: vi.fn(), find: vi.fn() },
 }));
 
 const read = (file) => readFileSync(resolve(process.cwd(), file), 'utf8');
@@ -69,6 +69,30 @@ describe('PATCH /api/v2/reels/:id/endorse', () => {
     EvidenceReel.findByIdAndUpdate.mockResolvedValue({ _id: 'reel-1', endorsements: 1 });
     const next = await endorse('reel-1');
     expect(next.status).toBe(200);
+  });
+});
+
+describe('GET /api/v2/reels', () => {
+  it('lists the reels oldest first so the feed order stays stable', async () => {
+    const reels = [
+      { _id: 'reel-1', title: 'A', endorsements: 2 },
+      { _id: 'reel-2', title: 'B', endorsements: 0 },
+    ];
+    const sort = vi.fn().mockResolvedValue(reels);
+    EvidenceReel.find.mockReturnValue({ sort });
+
+    const res = await fetch(`${baseUrl}/api/v2/reels`);
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual(reels);
+    expect(sort).toHaveBeenCalledWith({ createdAt: 1 });
+  });
+
+  it('turns a database failure into a 500 JSON error', async () => {
+    EvidenceReel.find.mockReturnValue({ sort: vi.fn().mockRejectedValue(new Error('db down')) });
+    const res = await fetch(`${baseUrl}/api/v2/reels`);
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: 'Internal Server Error' });
   });
 });
 
