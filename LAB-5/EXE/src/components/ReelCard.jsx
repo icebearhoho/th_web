@@ -1,3 +1,4 @@
+import { ChevronUp, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { endorseReel } from '../api/reels.js';
 
@@ -73,7 +74,7 @@ export function ReelCard({ reel }) {
         aria-label="Toggle reel playback"
         onClick={handleToggle}
       >
-        <span aria-hidden="true">{isPlaying ? '❚❚' : '▶'}</span>
+        {isPlaying ? <Pause aria-hidden="true" size={22} /> : <Play aria-hidden="true" size={22} />}
       </button>
       <button
         type="button"
@@ -81,7 +82,7 @@ export function ReelCard({ reel }) {
         aria-label={`Endorse ${reel.title}`}
         onClick={handleEndorse}
       >
-        <span aria-hidden="true">▲ </span>
+        <ChevronUp aria-hidden="true" size={20} />
         <output>{endorsements}</output>
       </button>
       {endorseFailed && (
