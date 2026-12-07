@@ -64,4 +64,4 @@
 - Commit: `test(ex2.2): add failing tests for Message schema, change stream and token guard`
 - [x] 2.2.2 Implement Message model, changeStream, pusher, middleware, route, server wiring
 - Commit: `feat(ex2.2): message schema, insert change stream to pusher, firebase token guard`
-- [ ] 2.2.3 Live check: insert into MongoDB, event arrives through Pusher; POST without token returns 401
+- [x] 2.2.3 Live check: a MongoDB insert reached a Pusher listener (no senderUid in the payload); POST without a token and with a forged token both return 401

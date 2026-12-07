@@ -16,6 +16,10 @@ export function createApp() {
     if (err.name === 'ValidationError') {
       return res.status(400).json({ error: 'Invalid message' });
     }
+    // express.json() tags an unparseable body: that is the client's mistake, not a crash.
+    if (err.type === 'entity.parse.failed') {
+      return res.status(400).json({ error: 'Invalid JSON body' });
+    }
     res.status(500).json({ error: 'Internal Server Error' });
   });
 
