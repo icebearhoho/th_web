@@ -87,7 +87,7 @@
 ## Sprint 3 — Real-Time Agentic Web Chat Workspace (slide 17, contract slides 26-27)
 - [x] S3.1 Failing tests: messages in appReducer (APPEND_MESSAGE with _id dedupe, CLEAR_MESSAGES)
 - [x] S3.2 Implement the reducer actions
-- [ ] S3.3 Failing tests: ChatWorkspace (sign-in, room, message list with aria-live="polite", composer, realtime hook wiring)
+- [x] S3.3 Failing tests: useAuthUser hook, ChatWorkspace (realtime wiring, aria-live log, sign-in, composer, failure alert), Chat tab
 - [ ] S3.4 Implement ChatWorkspace, Chat tab, App wiring
 - [ ] S3.5 Verification: 1 WebSocket in DevTools Network WS across 10 messages
 - [ ] S3.6 Verification: agent-initiated message waits for approval, then appears in the chat
