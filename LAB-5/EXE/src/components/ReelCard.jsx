@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { endorseReel } from '../api/reels.js';
 
 export function ReelCard({ reel }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [endorsements, setEndorsements] = useState(reel.endorsements ?? 0);
+  const [endorseFailed, setEndorseFailed] = useState(false);
 
   // Viewport auto-play engine: play at 75% visibility, pause when it leaves.
   useEffect(() => {
@@ -36,6 +39,18 @@ export function ReelCard({ reel }) {
     }
   };
 
+  // The button is never disabled while a request is pending, so every click
+  // reaches the server. The server's atomic $inc is the single source of truth;
+  // Math.max keeps a late, lower response from rolling the count back.
+  const handleEndorse = () => {
+    setEndorseFailed(false);
+    endorseReel(reel._id)
+      .then((updated) => {
+        setEndorsements((current) => Math.max(current, updated.endorsements));
+      })
+      .catch(() => setEndorseFailed(true));
+  };
+
   const tickerText = `HANDCAM TELEMETRY // ${reel.title} // 60FPS`;
 
   return (
@@ -60,6 +75,20 @@ export function ReelCard({ reel }) {
       >
         <span aria-hidden="true">{isPlaying ? '❚❚' : '▶'}</span>
       </button>
+      <button
+        type="button"
+        className="reel-endorse"
+        aria-label={`Endorse ${reel.title}`}
+        onClick={handleEndorse}
+      >
+        <span aria-hidden="true">▲ </span>
+        <output>{endorsements}</output>
+      </button>
+      {endorseFailed && (
+        <p role="alert" className="reel-error">
+          Could not endorse this reel. Try again.
+        </p>
+      )}
       <div className="ticker" aria-hidden="true">
         <p className="ticker-track">
           <span>{tickerText}</span>
