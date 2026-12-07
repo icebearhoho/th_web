@@ -38,5 +38,5 @@
 ## Exercise 1.2 — Express 5 & Mongoose 8 Atomic $inc (slide 11, contract slide 25)
 - [x] 1.2.1 Failing tests: EvidenceReel model (schema), PATCH /api/v2/reels/:id/endorse (atomic $inc, 404, errors), source rules
 - Commit: `test(ex1.2): add failing tests for EvidenceReel model and endorse route`
-- [ ] 1.2.2 Implement model, router, app, server entry, .env.example, express + mongoose deps
+- [x] 1.2.2 Implement model, router, app, server entry, .env.example, express + mongoose deps
 - Commit: `feat(ex1.2): express 5 atomic endorse endpoint with mongoose 8`
