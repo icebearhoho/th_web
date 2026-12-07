@@ -111,4 +111,31 @@ describe('ReelCard', () => {
     expect(source).not.toMatch(/react-ticker/);
     expect(source).not.toMatch(/@material-ui/);
   });
+
+  it('shows a lucide Play icon on the toggle, and a Pause icon while playing', () => {
+    const { container } = render(<ReelCard reel={reel} />);
+    const button = screen.getByRole('button', { name: 'Toggle reel playback' });
+    expect(button.querySelector('svg.lucide-play')).not.toBeNull();
+    fireEvent.play(container.querySelector('video'));
+    expect(button.querySelector('svg.lucide-pause')).not.toBeNull();
+    expect(button.querySelector('svg.lucide-play')).toBeNull();
+  });
+
+  it('shows a lucide chevron icon on the endorse button', () => {
+    render(<ReelCard reel={reel} />);
+    const button = screen.getByRole('button', { name: `Endorse ${reel.title}` });
+    expect(button.querySelector('svg.lucide-chevron-up')).not.toBeNull();
+  });
+
+  it('keeps the icons decorative so the buttons keep their aria-label names', () => {
+    render(<ReelCard reel={reel} />);
+    const icons = screen.getAllByRole('button').flatMap((b) => [...b.querySelectorAll('svg')]);
+    expect(icons.length).toBe(2);
+    for (const icon of icons) expect(icon).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('imports its icons from lucide-react and has no text glyph icons left', () => {
+    expect(source).toMatch(/from 'lucide-react'/);
+    expect(source).not.toMatch(/[▲▶❚]/);
+  });
 });
