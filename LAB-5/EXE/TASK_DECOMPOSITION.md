@@ -40,3 +40,16 @@
 - Commit: `test(ex1.2): add failing tests for EvidenceReel model and endorse route`
 - [x] 1.2.2 Implement model, router, app, server entry, .env.example, express + mongoose deps
 - Commit: `feat(ex1.2): express 5 atomic endorse endpoint with mongoose 8`
+- [x] 1.2.3 Manual check against Atlas: PATCH twice gives endorsements 1 then 2, unknown id gives 404, malformed id gives 400
+
+## Sprint 2 — Handcam POV Reels & Atomic Petition Counter (slide 12, contract slides 24-25)
+- [x] S2.1 Failing tests: GET /api/v2/reels, src/api/reels.js client, ReelCard endorse wiring (server count wins, no rollback, enabled while pending, failure alert)
+- Commit: `test(sprint2): add failing tests for reels list, endorse client and ReelCard wiring`
+- [x] S2.2 Implement list route, API client, ReelCard endorse button, Vite /api proxy
+- Commit: `feat(sprint2): wire ReelCard endorse button to atomic PATCH endpoint`
+- [x] S2.3 Failing tests: ReelsSection (loading, list, error, empty) and Reels/Evidence tabs with activeTab in the provider
+- Commit: `test(sprint2): add failing tests for ReelsSection and tab navigation`
+- [x] S2.4 Implement ReelsSection, SectionTabs, App wiring, 100dvh app column, stress script
+- Commit: `feat(sprint2): reels tab loading real reels, plus atomic stress script`
+- [x] S2.5 Verification: 50 simultaneous PATCHes took the count from 18 to 68 with unique counts (npm run stress)
+- [ ] S2.6 Verification: auto-pause while scrolling quickly between two reels (needs a second reel in Atlas)

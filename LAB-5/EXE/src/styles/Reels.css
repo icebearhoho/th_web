@@ -1,13 +1,15 @@
 /* Viewport container: native momentum scroll with one reel per snap point. */
 .reels-feed {
-  height: 100dvh;
+  height: 100dvh; /* fallback when there is no sized parent */
+  height: 100%; /* inside the app column: exactly the space under the tabs */
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
 }
 
 .reel-card {
   position: relative;
-  height: 100dvh;
+  height: 100dvh; /* fallback when there is no sized parent */
+  height: 100%; /* one reel always fills the feed, so scroll-snap lands on it */
   overflow: hidden;
   background: #000;
   scroll-snap-align: start;

@@ -18,6 +18,27 @@
   box-sizing: border-box;
 }
 
+/* The app is one 100dvh column: header and tabs take their natural height and
+   the active panel gets the rest, so a full-height reel fits under them. */
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+#root > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tab-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

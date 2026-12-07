@@ -29,7 +29,7 @@ export function SectionTabs() {
           </button>
         ))}
       </div>
-      <div role="tabpanel" id="tab-panel" aria-labelledby={`tab-${activeTab}`}>
+      <div role="tabpanel" id="tab-panel" className="tab-panel" aria-labelledby={`tab-${activeTab}`}>
         {activeTab === 'reels' ? <ReelsSection /> : <EvidenceSection />}
       </div>
     </>
