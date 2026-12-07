@@ -107,6 +107,30 @@ describe('Evidence tab', () => {
   });
 });
 
+describe('WebMCP (slide 15)', () => {
+  const install = (value) =>
+    Object.defineProperty(document, 'modelContext', { value, configurable: true });
+
+  afterEach(() => {
+    delete document.modelContext;
+  });
+
+  it('exposes searchEvidenceClips while the app is mounted and removes it on unmount', async () => {
+    const registerTool = vi.fn().mockResolvedValue(undefined);
+    install({ registerTool });
+
+    const { unmount } = render(<App />);
+    await screen.findAllByRole('article');
+
+    expect(registerTool).toHaveBeenCalledTimes(1);
+    expect(registerTool.mock.calls[0][0].name).toBe('searchEvidenceClips');
+
+    const { signal } = registerTool.mock.calls[0][1];
+    unmount();
+    expect(signal.aborted).toBe(true);
+  });
+});
+
 describe('Theme', () => {
   it('toggles the theme on the document element', async () => {
     await openApp();
