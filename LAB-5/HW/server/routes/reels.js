@@ -27,7 +27,7 @@ reelsRouter.patch('/api/v2/reels/:id/endorse', async (req, res) => {
 
 // Idempotent endorsement: one signature per voter per reel.
 // 1) check the reel, 2) insert the signature, 3) only then the atomic $inc.
-// The unique index turns a repeat into E11000, answered with 409 and no increment.
+// The unique index turns a repeat into E11000: 409 and no increment.
 reelsRouter.post('/api/v2/reels/:id/signatures', verifyFirebaseToken, async (req, res) => {
   const { id } = req.params;
   if (!(await EvidenceReel.exists({ _id: id }))) {
@@ -35,12 +35,9 @@ reelsRouter.post('/api/v2/reels/:id/signatures', verifyFirebaseToken, async (req
   }
 
   const voterHash = createHash('sha256').update(`${req.ip}${req.user.uid}`).digest('hex');
-  try {
-    await AppealSignature.create({ reelId: id, voterHash });
-  } catch (err) {
-    if (err.code === 11000) return res.status(409).json({ error: 'Already signed' });
-    throw err;
-  }
+  // A repeat voter makes this reject with E11000; the error middleware answers 409,
+  // so the $inc below never runs.
+  await AppealSignature.create({ reelId: id, voterHash });
 
   const updated = await EvidenceReel.findByIdAndUpdate(
     id,
@@ -48,12 +45,4 @@ reelsRouter.post('/api/v2/reels/:id/signatures', verifyFirebaseToken, async (req
     { new: true, runValidators: true }
   );
   res.status(201).json(updated);
-});
-
-// Only the three telemetry metrics leave the server, not the whole reel document.
-reelsRouter.get('/api/v2/reels/:id/telemetry', async (req, res) => {
-  const reel = await EvidenceReel.findById(req.params.id);
-  if (!reel) return res.status(404).json({ error: 'Reel not found' });
-  const { fps, verticalRecoilDeg, syncOffsetMs = 0 } = reel;
-  res.status(200).json({ fps, verticalRecoilDeg, syncOffsetMs });
 });
