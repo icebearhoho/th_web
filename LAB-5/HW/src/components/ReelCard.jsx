@@ -1,6 +1,7 @@
 import { ChevronUp, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { endorseReel } from '../api/reels.js';
+import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx';
 
 export function ReelCard({ reel }) {
   const containerRef = useRef(null);
@@ -66,6 +67,15 @@ export function ReelCard({ reel }) {
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
+      {typeof reel.fps === 'number' && typeof reel.verticalRecoilDeg === 'number' && (
+        <RecoilTelemetryHud
+          telemetry={{
+            fps: reel.fps,
+            verticalRecoilDeg: reel.verticalRecoilDeg,
+            syncOffsetMs: reel.syncOffsetMs ?? 0,
+          }}
+        />
+      )}
       <h2 className="reel-title">{reel.title}</h2>
       <button
         type="button"

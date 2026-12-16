@@ -1,0 +1,60 @@
+.hud-overlay-canvas {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.7);
+  color: #f8fafc;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.hud-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hud-badge[data-state='NOMINAL'] {
+  background: #14532d;
+  color: #f0fdf4;
+}
+
+.hud-badge[data-state='MARGINAL'] {
+  background: #713f12;
+  color: #fefce8;
+}
+
+.hud-badge[data-state='DESYNC'] {
+  background: #7f1d1d;
+  color: #fef2f2;
+}
+
+.hud-metrics {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+}
+
+.hud-metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hud-metrics dt {
+  color: #cbd5e1;
+}
+
+.hud-metrics dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-zone {
+  margin: 0.5rem 0 0;
+}

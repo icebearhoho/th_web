@@ -94,6 +94,6 @@
 
 ## Homework 1 — #JusticeForHimassTanVuu Telemetry Reels (slide 19, contract slide 30)
 - [x] H1.1 Backend: failing tests then implementation for AppealSignature (compound unique index), POST /api/v2/reels/:id/signatures (201, 401, 404, 409 on E11000, atomic $inc only after the insert), GET /api/v2/reels/:id/telemetry, syncOffsetMs field
-- [ ] H1.2 Telemetry HUD: calcZoneDelta, NOMINAL / MARGINAL / DESYNC badges, RecoilTelemetryHud in ReelCard
+- [x] H1.2 Telemetry HUD: calcZoneDelta, NOMINAL / MARGINAL / DESYNC badges, RecoilTelemetryHud in ReelCard
 - [ ] H1.3 Zero-effect evidence filtering by player and tournament stage, AbortController on fetches, wired into the Evidence tab
 - [ ] H1.4 Verification: duplicate signature returns 409 with no counter change (live curl), HUD and filter screenshots
