@@ -96,9 +96,9 @@ describe('rate limiting', () => {
 });
 
 describe('default limits', () => {
-  it('are one minute windows: 120 reads, 100 endorsements and 10 messages', () => {
+  it('are one minute windows: 100 reads, 100 endorsements and 10 messages', () => {
     expect(LIMITS).toEqual({
-      read: { windowMs: 60_000, limit: 120 },
+      read: { windowMs: 60_000, limit: 100 },
       endorse: { windowMs: 60_000, limit: 100 },
       message: { windowMs: 60_000, limit: 10 },
     });
