@@ -103,3 +103,9 @@
 - [x] H2.2 Registration hook useWebMcpChatTools (guard on modelContext, unregister on unmount), appeal draft in app state, Chat composer shows the staged draft for the human to edit and send
 - [x] H2.3 Agent discovery: public/robots.txt and llms.txt updated (new endpoints, tools, 100 requests per minute reads), prompt-injection policy
 - [x] H2.4 Verification and audit: tool list check documented as not run live (WebMCP flag not enabled), AI_FAILURE_AUDIT.md updated (@webmcp/runtime import not used, 100 vs 120 limit, PATCH vs POST idempotency, sample ban log)
+
+## Homework 3 — Multi-Room Real-Time Chat & Production Deploy (slide 21, contract slide 32)
+- [ ] H3.1 Rooms backend (tests first): shared room list (Community Appeal Hub, Hen Ho Nhung Khong Yeu), POST to an unknown room answers 404 before anything is stored, change stream scoped to the known rooms
+- [ ] H3.2 Room switcher and responsive drawer (tests first): activeRoom in the reducer, drawer with the room list, toggle button with aria-expanded, @container query at 600px, 44px targets, bubble contrast of at least 4.5:1
+- [ ] H3.3 Verification and deploy: .env.example lists every variable the code reads, Lighthouse accessibility of at least 95, 1 WebSocket across 20+ messages screenshot, live deployment, audit update
+

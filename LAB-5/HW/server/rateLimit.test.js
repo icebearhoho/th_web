@@ -32,7 +32,7 @@ const start = async (limits = {}) => {
 
 const endorse = () => fetch(`${baseUrl}/api/v2/reels/r1/endorse`, { method: 'PATCH' });
 const list = () => fetch(`${baseUrl}/api/v2/reels`);
-const postMessage = () => fetch(`${baseUrl}/api/v2/rooms/lobby/messages`, { method: 'POST' });
+const postMessage = () => fetch(`${baseUrl}/api/v2/rooms/community-appeal-hub/messages`, { method: 'POST' });
 
 beforeEach(() => {
   vi.mocked(EvidenceReel.findByIdAndUpdate).mockResolvedValue({ _id: 'r1', endorsements: 1 });

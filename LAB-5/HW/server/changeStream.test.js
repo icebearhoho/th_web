@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startMessageStream } from './changeStream.js';
+import { ROOM_IDS } from '../src/data/rooms.js';
 
 const read = (file) => readFileSync(resolve(process.cwd(), file), 'utf8');
 
@@ -50,9 +51,11 @@ afterEach(() => {
 });
 
 describe('startMessageStream', () => {
-  it('watches only insert events', () => {
+  it('watches only insert events in the two known rooms', () => {
     startMessageStream({ Message, pusher, logger });
-    expect(Message.watch).toHaveBeenCalledWith([{ $match: { operationType: 'insert' } }]);
+    expect(Message.watch).toHaveBeenCalledWith([
+      { $match: { operationType: 'insert', 'fullDocument.roomId': { $in: ROOM_IDS } } },
+    ]);
   });
 
   it('broadcasts the inserted message to room-<roomId> as chat-message', () => {
