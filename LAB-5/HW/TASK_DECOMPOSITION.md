@@ -107,5 +107,5 @@
 ## Homework 3 — Multi-Room Real-Time Chat & Production Deploy (slide 21, contract slide 32)
 - [x] H3.1 Rooms backend (tests first): shared room list (Community Appeal Hub, Hen Ho Nhung Khong Yeu), POST to an unknown room answers 404 before anything is stored, change stream scoped to the known rooms
 - [x] H3.2 Room switcher and responsive drawer (tests first): activeRoom in the reducer, drawer with the room list, toggle button with aria-expanded, @container query at 600px, 44px targets, bubble contrast of at least 4.5:1
-- [ ] H3.3 Verification and deploy: .env.example lists every variable the code reads, Lighthouse accessibility of at least 95, 1 WebSocket across 20+ messages screenshot, live deployment, audit update
+- [x] H3.3 Verification and deploy: .env.example check done, Lighthouse accessibility 100, 22 live messages in the chat, live deployment on Render: https://th-web-n896.onrender.com/ (DEPLOY.md); 1 WebSocket Network screenshot and audit note still to add
 

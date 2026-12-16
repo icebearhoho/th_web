@@ -18,6 +18,8 @@ fixed by a separate commit. Buggy code is never committed without its failing te
 | 6 | HW 1.1 | Express route broke the project's own rules: `reels.js` got a `try/catch` and a `findById(` call for the new signature endpoint | The 409 and 404 handling was written inline, the common pattern, instead of in the error middleware | The Ex 1.2 source-rule tests failed (2 tests) right after the implementation | Code fixed, tests untouched: E11000 mapped to 409 in the error middleware, telemetry moved to its own router, `exists()` instead of `findById`; commit `3bf4d2c` |
 | 7 | HW 1.2 | Process slip: the HUD implementation was written before the failing-test commit, so commit `8660476` holds both the tests and the code | The implementation was written before the red commit was confirmed | `git commit` output and `git show --stat` | Kept as is and logged here; from H1.3 on, the implementation is written only after the red commit is confirmed |
 | 8 | HW 2.1 | Lint warning `no-control-regex` in `src/lib/sanitize.js` | Control characters were matched with a `[\u0000-\u001F]` range | `npm run lint` | Replaced by the Unicode property `\p{Cc}`; tests unchanged and green |
+| 9 | HW 3.3 | First Render deploy crashed at start: all three Atlas shards answered `tlsv1 alert internal error`, then Render reported `No open ports detected` | The server connects to MongoDB before it listens, so a refused database connection stops the whole service; the cause was on the Atlas side, not in the code | The Render deploy log | Fixed in the Atlas settings and the service restarted; the live site then answered. The fail-fast start is kept on purpose, so a broken database never serves a half-working API |
+| 10 | HW 3.3 | Deploy plan risk, found before the first build: `NODE_ENV=production` makes a plain `npm install` skip devDependencies, and `vite` is one of them | Host defaults, not the code | Reading the build requirements against `package.json` | Build command `npm install --include=dev && npm run build` |
 
 ## Specification problems (not AI code, logged so they are not repeated)
 
@@ -47,6 +49,7 @@ None of the five reached committed code. Each one is guarded by a test that fail
 
 - Slide 17's agent-initiated approval flow was not run in a browser: WebMCP is not in stable
   Chrome. It is covered by the unit tests above.
+- Homework 3: the live site was checked from outside only for `/`, `/llms.txt` and `/robots.txt`. The API and sign-in were checked by hand in a browser, not by an automated test against the live URL.
 - Homework 2: the three WebMCP tools were not listed or called by a real agent in Chrome
   (the `chrome://flags/#enable-webmcp-testing` flag was not enabled). They are covered by
   unit tests: registration and cleanup, consent before staging, fail-closed without a
