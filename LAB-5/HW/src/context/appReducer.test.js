@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { appReducer, initialState } from './appReducer.js';
 
 describe('appReducer', () => {
-  it('starts on the dark theme, reels tab, page 1, an empty chat, no filters and no appeal draft', () => {
+  it('starts on the dark theme, reels tab, page 1, an empty chat, no filters, no appeal draft and the first room', () => {
     expect(initialState).toEqual({
       theme: 'dark',
       activeTab: 'reels',
@@ -10,6 +10,7 @@ describe('appReducer', () => {
       messages: [],
       filters: { player: 'all', stage: 'all' },
       appealDraft: null,
+      activeRoom: 'community-appeal-hub',
     });
   });
 
