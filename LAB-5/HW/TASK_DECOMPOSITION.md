@@ -102,4 +102,4 @@
 - [x] H2.1 Tools and defenses (tests first): three typed tools (queryEvidenceTelemetry, compareBanTimeline read-only; draftCommunityAppeal mutating, zod input, consent before staging) and a text sanitizer for untrusted chat content
 - [x] H2.2 Registration hook useWebMcpChatTools (guard on modelContext, unregister on unmount), appeal draft in app state, Chat composer shows the staged draft for the human to edit and send
 - [x] H2.3 Agent discovery: public/robots.txt and llms.txt updated (new endpoints, tools, 100 requests per minute reads), prompt-injection policy
-- [ ] H2.4 Verification and audit: tool list screenshot (or documented skip), AI_FAILURE_AUDIT.md updated (@webmcp/runtime import not used)
+- [x] H2.4 Verification and audit: tool list check documented as not run live (WebMCP flag not enabled), AI_FAILURE_AUDIT.md updated (@webmcp/runtime import not used, 100 vs 120 limit, PATCH vs POST idempotency, sample ban log)
