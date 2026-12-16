@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { appReducer, initialState } from './appReducer.js';
 
 describe('appReducer', () => {
-  it('starts on the dark theme, reels tab, page 1 and an empty chat', () => {
+  it('starts on the dark theme, reels tab, page 1, an empty chat and no filters', () => {
     expect(initialState).toEqual({
       theme: 'dark',
       activeTab: 'reels',
       currentPage: 1,
       messages: [],
+      filters: { player: 'all', stage: 'all' },
     });
   });
 
@@ -84,6 +85,28 @@ describe('appReducer', () => {
         payload: { _id: 'm1', text: 'hello' },
       });
       expect(appReducer(withOne, { type: 'CLEAR_MESSAGES' }).messages).toEqual([]);
+    });
+  });
+
+  describe('SET_FILTER', () => {
+    it('sets one filter and keeps the other', () => {
+      const next = appReducer(initialState, { type: 'SET_FILTER', payload: { key: 'player', value: 'Himass' } });
+      expect(next.filters).toEqual({ player: 'Himass', stage: 'all' });
+      const both = appReducer(next, { type: 'SET_FILTER', payload: { key: 'stage', value: 'Stage 2' } });
+      expect(both.filters).toEqual({ player: 'Himass', stage: 'Stage 2' });
+    });
+
+    it('goes back to page 1, so a filter never leaves you on a page that no longer exists', () => {
+      const onPage3 = { ...initialState, currentPage: 3 };
+      const next = appReducer(onPage3, { type: 'SET_FILTER', payload: { key: 'player', value: 'TanVuu' } });
+      expect(next.currentPage).toBe(1);
+    });
+
+    it('does not mutate the previous state or its filters', () => {
+      const frozen = Object.freeze({ ...initialState, filters: Object.freeze({ player: 'all', stage: 'all' }) });
+      const next = appReducer(frozen, { type: 'SET_FILTER', payload: { key: 'stage', value: 'Stage 1' } });
+      expect(next).not.toBe(frozen);
+      expect(frozen.filters.stage).toBe('all');
     });
   });
 });
