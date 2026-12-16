@@ -1,0 +1,6 @@
+# Crawlers may read the pages. The API is for the app and for agents that follow llms.txt.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Machine-readable description of the API, tools, limits and security rules: /llms.txt

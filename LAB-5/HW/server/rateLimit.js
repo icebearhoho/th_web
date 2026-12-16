@@ -2,7 +2,7 @@ import { rateLimit } from 'express-rate-limit';
 
 // One minute windows. public/llms.txt quotes these numbers and a test keeps them in sync.
 export const LIMITS = {
-  read: { windowMs: 60_000, limit: 120 },
+  read: { windowMs: 60_000, limit: 100 },
   endorse: { windowMs: 60_000, limit: 100 },
   message: { windowMs: 60_000, limit: 10 },
 };
