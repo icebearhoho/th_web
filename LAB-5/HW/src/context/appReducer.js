@@ -3,6 +3,7 @@ export const initialState = {
   activeTab: 'reels',
   currentPage: 1,
   messages: [],
+  filters: { player: 'all', stage: 'all' },
 };
 
 // Pure: no side effects, no mutation, always a new object when something changes.
@@ -20,6 +21,13 @@ export function appReducer(state, action) {
         return state;
       }
       return { ...state, messages: [...state.messages, action.payload] };
+    case 'SET_FILTER':
+      // A new filter changes how many pages exist, so the view goes back to page 1.
+      return {
+        ...state,
+        currentPage: 1,
+        filters: { ...state.filters, [action.payload.key]: action.payload.value },
+      };
     case 'CLEAR_MESSAGES':
       return { ...state, messages: [] };
     default:

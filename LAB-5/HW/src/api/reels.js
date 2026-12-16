@@ -6,8 +6,9 @@ async function request(url, options) {
   return res.json();
 }
 
-export function fetchReels() {
-  return request('/api/v2/reels');
+// The optional AbortSignal lets the caller cancel the request, for example on unmount.
+export function fetchReels(signal) {
+  return request('/api/v2/reels', signal ? { signal } : undefined);
 }
 
 export function endorseReel(id) {

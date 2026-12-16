@@ -2,22 +2,21 @@ import { useEffect, useState } from 'react';
 import { fetchReels } from '../api/reels.js';
 import { ReelsFeed } from './ReelsFeed.jsx';
 
-// Loads the reels once on mount. `ignore` drops a response that arrives after unmount.
+// Loads the reels once on mount. Unmounting aborts the request, and an aborted
+// request is never reported as an error.
 export function ReelsSection() {
   const [result, setResult] = useState({ status: 'loading', reels: [] });
 
   useEffect(() => {
-    let ignore = false;
-    fetchReels()
+    const controller = new AbortController();
+    fetchReels(controller.signal)
       .then((reels) => {
-        if (!ignore) setResult({ status: 'ready', reels });
+        if (!controller.signal.aborted) setResult({ status: 'ready', reels });
       })
       .catch(() => {
-        if (!ignore) setResult({ status: 'error', reels: [] });
+        if (!controller.signal.aborted) setResult({ status: 'error', reels: [] });
       });
-    return () => {
-      ignore = true;
-    };
+    return () => controller.abort();
   }, []);
 
   if (result.status === 'loading') return <p role="status">Loading reels…</p>;
