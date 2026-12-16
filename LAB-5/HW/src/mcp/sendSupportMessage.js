@@ -18,7 +18,7 @@ function checkInput(input) {
 
 // Human-in-the-loop gate. The agent's own client wins; modelContext is the
 // fallback. With neither, the tool fails closed: no way to ask, no message sent.
-async function askHuman(prompt, client) {
+export async function askHuman(prompt, client) {
   const modelContext = getModelContext();
   const owner = client?.requestUserInteraction ? client : modelContext;
   if (typeof owner?.requestUserInteraction !== 'function') {
