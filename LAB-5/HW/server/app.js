@@ -1,11 +1,16 @@
+import { resolve } from 'node:path';
 import express from 'express';
 import { createRateLimiters, LIMITS } from './rateLimit.js';
 import { messagesRouter } from './routes/messages.js';
 import { reelsRouter } from './routes/reels.js';
 import { telemetryRouter } from './routes/telemetry.js';
 
-export function createApp({ limits = LIMITS } = {}) {
+// staticDir: the built React app, served in production so one service answers
+// both the pages and /api on the same origin. trustProxy: how many proxy hops
+// the host puts in front, so req.ip (rate limits, voter hash) is the real client.
+export function createApp({ limits = LIMITS, staticDir, trustProxy = false } = {}) {
   const app = express();
+  if (trustProxy) app.set('trust proxy', trustProxy);
 
   // Limiters come first: a blocked request must cost nothing, so it is rejected
   // before the body parser, the token check and MongoDB.
@@ -20,6 +25,15 @@ export function createApp({ limits = LIMITS } = {}) {
   app.use(reelsRouter);
   app.use(telemetryRouter);
   app.use(messagesRouter);
+
+  if (staticDir) {
+    app.use(express.static(staticDir));
+    // A refresh on a page route still gets the app. An unknown /api path stays a 404.
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api/')) return next();
+      res.sendFile(resolve(staticDir, 'index.html'));
+    });
+  }
 
   // Error middleware: receives every rejected promise from the async routes.
   app.use((err, _req, res, _next) => {

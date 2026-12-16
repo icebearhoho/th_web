@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "node server/server.js",
     "server": "node --env-file=.env server/server.js",
     "stress": "node scripts/stress-endorse.mjs",
     "sign": "node scripts/sign-reel.mjs",

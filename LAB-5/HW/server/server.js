@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { initializeApp } from 'firebase-admin/app';
 import mongoose from 'mongoose';
 import { createApp } from './app.js';
@@ -29,6 +30,12 @@ const { pusher } = await import('./pusher.js');
 startMessageStream({ Message, pusher });
 
 const port = process.env.PORT || 3001;
-createApp().listen(port, () => {
+const production = process.env.NODE_ENV === 'production';
+const app = createApp({
+  // The host builds with `npm run build`; the same service then serves dist.
+  staticDir: production ? fileURLToPath(new URL('../dist', import.meta.url)) : undefined,
+  trustProxy: production ? 1 : false,
+});
+app.listen(port, () => {
   console.log(`Reels API listening on http://localhost:${port}`);
 });
