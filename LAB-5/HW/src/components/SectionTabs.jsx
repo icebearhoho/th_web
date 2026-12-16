@@ -1,12 +1,12 @@
 import { useAppDispatch, useAppState } from '../context/AppContext.js';
-import { ChatWorkspace } from './ChatWorkspace.jsx';
+import { ChatRooms } from './ChatRooms.jsx';
 import { EvidenceSection } from './EvidenceSection.jsx';
 import { ReelsSection } from './ReelsSection.jsx';
 
 const panels = {
   reels: ReelsSection,
   evidence: EvidenceSection,
-  chat: ChatWorkspace,
+  chat: ChatRooms,
 };
 
 const tabs = [

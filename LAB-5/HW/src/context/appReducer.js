@@ -1,3 +1,5 @@
+import { ROOM_IDS } from '../data/rooms.js';
+
 export const initialState = {
   theme: 'dark',
   activeTab: 'reels',
@@ -5,6 +7,7 @@ export const initialState = {
   messages: [],
   filters: { player: 'all', stage: 'all' },
   appealDraft: null,
+  activeRoom: 'community-appeal-hub',
 };
 
 // Pure: no side effects, no mutation, always a new object when something changes.
@@ -34,6 +37,10 @@ export function appReducer(state, action) {
       return { ...state, appealDraft: action.payload };
     case 'CLEAR_APPEAL':
       return { ...state, appealDraft: null };
+    case 'SET_ROOM':
+      // Only known rooms; the same room again changes nothing.
+      if (!ROOM_IDS.includes(action.payload) || action.payload === state.activeRoom) return state;
+      return { ...state, activeRoom: action.payload };
     case 'CLEAR_MESSAGES':
       return { ...state, messages: [] };
     default:

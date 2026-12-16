@@ -61,7 +61,7 @@ export function ChatWorkspace({ roomId = 'lobby' }) {
         ) : (
           <ul>
             {messages.map((message) => (
-              <li key={message._id}>
+              <li key={message._id} className="chat-bubble">
                 <strong>{message.senderName}</strong> <span>{message.text}</span>
               </li>
             ))}
@@ -85,7 +85,7 @@ export function ChatWorkspace({ roomId = 'lobby' }) {
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
-          <button type="submit" disabled={!text.trim()}>
+          <button type="submit" className="chat-send-btn" disabled={!text.trim()}>
             Send
           </button>
           {sendFailed && (

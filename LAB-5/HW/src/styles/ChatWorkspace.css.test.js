@@ -1,5 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import css from './ChatWorkspace.css?raw';
+
+// Read from disk: Vitest replaces imported CSS (even with ?raw) by an empty string.
+const css = readFileSync(resolve(process.cwd(), 'src/styles/ChatWorkspace.css'), 'utf8').replace(
+  /\/\*[\s\S]*?\*\//g,
+  ''
+); // comments removed, so a comment never ends up inside a selector
 
 // Innermost rules only: [selectors, declarations].
 const rules = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)].map(([, selector, body]) => [selector, body]);

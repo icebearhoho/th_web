@@ -1,0 +1,71 @@
+/* The container, not the viewport, decides the layout: the chat can sit in any column. */
+.chat-workspace-container {
+  container-type: inline-size;
+  container-name: chatWorkspace;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.chat-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-room-title {
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.drawer-toggle {
+  display: none;
+}
+
+.chat-room-button[aria-current='true'] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* Stacked layout: the drawer is hidden until the toggle opens it. */
+@container chatWorkspace (max-width: 600px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-drawer {
+    display: none;
+  }
+
+  .chat-drawer[data-open="true"] {
+    display: flex;
+  }
+}
+
+/* WCAG 2.2 AA: touch targets of at least 44 by 44 pixels. */
+.drawer-toggle,
+.chat-room-button,
+.chat-send-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Text on the bubble has a contrast ratio of about 15 to 1 (needs 4.5 to 1). */
+.chat-bubble {
+  background: #161f30;
+  color: #f8fafc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+}
