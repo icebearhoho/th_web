@@ -1,3 +1,5 @@
+import { ROOM_IDS } from '../src/data/rooms.js';
+
 // Bridges MongoDB inserts to Pusher: one inserted message is broadcast to every
 // client subscribed to its room. Change streams need a replica set (Atlas is one).
 export function startMessageStream({ Message, pusher, logger = console, retryDelayMs = 1000 }) {
@@ -8,7 +10,9 @@ export function startMessageStream({ Message, pusher, logger = console, retryDel
   const closeStream = () => Promise.resolve(stream?.close()).catch(() => {});
 
   const open = () => {
-    stream = Message.watch([{ $match: { operationType: 'insert' } }]);
+    stream = Message.watch([
+      { $match: { operationType: 'insert', 'fullDocument.roomId': { $in: ROOM_IDS } } },
+    ]);
 
     stream.on('change', async (change) => {
       const doc = change.fullDocument;
