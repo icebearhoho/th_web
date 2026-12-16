@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { appReducer, initialState } from './appReducer.js';
 
 describe('appReducer', () => {
-  it('starts on the dark theme, reels tab, page 1, an empty chat and no filters', () => {
+  it('starts on the dark theme, reels tab, page 1, an empty chat, no filters and no appeal draft', () => {
     expect(initialState).toEqual({
       theme: 'dark',
       activeTab: 'reels',
       currentPage: 1,
       messages: [],
       filters: { player: 'all', stage: 'all' },
+      appealDraft: null,
     });
   });
 

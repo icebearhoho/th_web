@@ -6,12 +6,20 @@ import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js';
 import '../styles/Chat.css';
 
 export function ChatWorkspace({ roomId = 'lobby' }) {
-  const { messages } = useAppState();
+  const { messages, appealDraft } = useAppState();
   const dispatch = useAppDispatch();
   const user = useAuthUser();
   const [text, setText] = useState('');
   const [sendFailed, setSendFailed] = useState(false);
   const [signInFailed, setSignInFailed] = useState(false);
+  const [seenDraft, setSeenDraft] = useState(null);
+
+  // A newly staged agent draft fills the composer. Adjusting state during render
+  // (not in an effect) avoids an extra render with the old text.
+  if (appealDraft !== seenDraft) {
+    setSeenDraft(appealDraft);
+    if (appealDraft) setText(appealDraft.text);
+  }
 
   // A new room starts empty, so the old room's messages never show in it.
   useEffect(() => {
@@ -38,7 +46,10 @@ export function ChatWorkspace({ roomId = 'lobby' }) {
     if (!body) return;
     setSendFailed(false);
     postMessageToApi(roomId, body)
-      .then(() => setText(''))
+      .then(() => {
+        setText('');
+        dispatch({ type: 'CLEAR_APPEAL' });
+      })
       .catch(() => setSendFailed(true));
   };
 
@@ -60,6 +71,11 @@ export function ChatWorkspace({ roomId = 'lobby' }) {
 
       {user ? (
         <form className="chat-composer" onSubmit={handleSubmit}>
+          {appealDraft && (
+            <p role="status" className="chat-draft-note">
+              Agent draft: review and edit it, then press Send.
+            </p>
+          )}
           <label htmlFor="chat-message">Message</label>
           <input
             id="chat-message"

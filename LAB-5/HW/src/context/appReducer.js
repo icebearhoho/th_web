@@ -4,6 +4,7 @@ export const initialState = {
   currentPage: 1,
   messages: [],
   filters: { player: 'all', stage: 'all' },
+  appealDraft: null,
 };
 
 // Pure: no side effects, no mutation, always a new object when something changes.
@@ -28,6 +29,11 @@ export function appReducer(state, action) {
         currentPage: 1,
         filters: { ...state.filters, [action.payload.key]: action.payload.value },
       };
+    case 'STAGE_APPEAL':
+      // An agent only stages a draft; the human still edits and sends it.
+      return { ...state, appealDraft: action.payload };
+    case 'CLEAR_APPEAL':
+      return { ...state, appealDraft: null };
     case 'CLEAR_MESSAGES':
       return { ...state, messages: [] };
     default:

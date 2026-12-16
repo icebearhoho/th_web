@@ -116,7 +116,7 @@ describe('WebMCP (slide 15)', () => {
     delete document.modelContext;
   });
 
-  it('exposes both agent tools while the app is mounted and removes them on unmount', async () => {
+  it('exposes all five agent tools while the app is mounted and removes them on unmount', async () => {
     const registerTool = vi.fn().mockResolvedValue(undefined);
     install({ registerTool });
 
@@ -124,7 +124,13 @@ describe('WebMCP (slide 15)', () => {
     await screen.findAllByRole('article');
 
     const names = registerTool.mock.calls.map(([tool]) => tool.name).sort();
-    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage']);
+    expect(names).toEqual([
+      'compareBanTimeline',
+      'draftCommunityAppeal',
+      'queryEvidenceTelemetry',
+      'searchEvidenceClips',
+      'sendSupportMessage',
+    ]);
 
     const signals = registerTool.mock.calls.map(([, options]) => options.signal);
     unmount();
