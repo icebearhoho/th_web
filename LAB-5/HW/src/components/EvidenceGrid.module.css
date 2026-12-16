@@ -1,0 +1,42 @@
+/* The section is the query container: the layout reacts to its own width,
+   not the viewport, and nothing is pinned to a fixed pixel width. */
+.evidenceContainer {
+  container-type: inline-size;
+  container-name: evidence;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.gridLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.5rem, 2cqi, 1rem);
+  padding: clamp(0.75rem, 3cqi, 2rem);
+}
+
+@container evidence (min-width: 30rem) {
+  .gridLayout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container evidence (min-width: 50rem) {
+  .gridLayout {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* WCAG 2.2: touch targets of at least 44x44px */
+.pagination button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+}

@@ -1,0 +1,10 @@
+.card {
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+}
