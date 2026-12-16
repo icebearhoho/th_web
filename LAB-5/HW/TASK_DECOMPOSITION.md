@@ -96,4 +96,10 @@
 - [x] H1.1 Backend: failing tests then implementation for AppealSignature (compound unique index), POST /api/v2/reels/:id/signatures (201, 401, 404, 409 on E11000, atomic $inc only after the insert), GET /api/v2/reels/:id/telemetry, syncOffsetMs field
 - [x] H1.2 Telemetry HUD: calcZoneDelta, NOMINAL / MARGINAL / DESYNC badges, RecoilTelemetryHud in ReelCard
 - [x] H1.3 Zero-effect evidence filtering by player and tournament stage, AbortController on fetches, wired into the Evidence tab
-- [ ] H1.4 Verification: duplicate signature returns 409 with no counter change (live curl), HUD and filter screenshots
+- [x] H1.4 Verification: duplicate signature returns 409 with no counter change (live curl), HUD and filter screenshots (npm run sign: 201 then 409, count unchanged)
+
+## Homework 2 — Agentic WebMCP Evidence & Chat Copilot (slide 20, contract slide 31)
+- [ ] H2.1 Tools and defenses (tests first): three typed tools (queryEvidenceTelemetry, compareBanTimeline read-only; draftCommunityAppeal mutating, zod input, consent before staging) and a text sanitizer for untrusted chat content
+- [ ] H2.2 Registration hook useWebMcpChatTools (guard on modelContext, unregister on unmount), appeal draft in app state, Chat composer shows the staged draft for the human to edit and send
+- [ ] H2.3 Agent discovery: public/robots.txt and llms.txt updated (new endpoints, tools, 100 requests per minute reads), prompt-injection policy
+- [ ] H2.4 Verification and audit: tool list screenshot (or documented skip), AI_FAILURE_AUDIT.md updated (@webmcp/runtime import not used)
