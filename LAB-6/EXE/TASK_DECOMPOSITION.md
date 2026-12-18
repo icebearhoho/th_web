@@ -19,7 +19,7 @@
 - Commits: `test(ex0.2.2): add failing tests for stable-key PostStream and semantic button actions` -> `feat(ex0.2.2): PostCard, PostStream, seed dossiers and delta-synced feed UI`
 
 ## Sprint 1 — #JusticeForHimassTanVuu Social Evidence Feed (Part 1, Sprint 1)
-- [ ] S1.1 Deliverable Component Shells: `<StoriesStrip />` (Himass & TanVuu player incident logs, `StoryProps`, stable keys) and `<EvidenceUploadForm />` (native `<form onSubmit>`, `useId()` labels, native `FormData` upload)
-- Commits: `test(s1.1): ...` -> `feat(s1.1): ...`
-- [ ] S1.2 Feed Shell Integration & WCAG 2.2 AA Verification: wire `App.tsx` with `AuthModal`, `<StoriesStrip />`, `<EvidenceUploadForm />`, `<PostStream />`, `usePusherDelta`, seed incident dossiers, WCAG 2.2 AA styles, and verify zero console warnings / zero missing keys (`npm test`, `npm run typecheck`, `npm run lint`, `npm run build`)
-- Commits: `test(s1.2): ...` -> `feat(s1.2): ...`
+- [x] S1.1 Deliverable Component Shells: `<StoriesStrip />` (Himass & TanVuu player incident logs, `StoryProps`, stable keys) and `<EvidenceUploadForm />` (native `<form onSubmit>`, `useId()` labels, native `FormData` upload)
+- Commits: `test(s1.1): add failing tests for StoriesStrip and EvidenceUploadForm` -> `feat(s1.1): implement StoriesStrip and EvidenceUploadForm deliverable shells`
+- [x] S1.2 Feed Shell Integration & WCAG 2.2 AA Verification: wire `App.tsx` with `AuthModal`, `<StoriesStrip />`, `<EvidenceUploadForm />`, `<PostStream />`, `usePusherDelta`, seed incident dossiers, WCAG 2.2 AA styles, and verify zero console warnings / zero missing keys (`npm test`, `npm run typecheck`, `npm run lint`, `npm run build`)
+- Commits: `test(s1.2): add failing integration tests for Sprint 1 Social Evidence Feed shell` -> `feat(s1.2): integrate #JusticeForHimassTanVuu social evidence feed shell and WCAG styles`
