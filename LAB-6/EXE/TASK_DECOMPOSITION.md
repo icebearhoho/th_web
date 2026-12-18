@@ -41,3 +41,15 @@
 - Commits: `test(s2): add failing tests for Sprint 2 E2E signed upload pipeline and bundle leak audit` -> `feat(s2): Express 5 server entry, HMAC presigned PUT verification and Sprint 2 E2E pipeline`
 - [x] S2.2 Security Audit & Bundle Leak Verification: automated bundle scan verifying zero storage secrets (`R2_SECRET_ACCESS_KEY`, `CLOUDINARY_API_SECRET`) in built `dist/`, HTTP `401`/`400` verification against Express 5, and full test/typecheck/lint/build green run
 - Commits: `docs(s2): tick Sprint 2 tasks in task decomposition`
+
+## Exercise 2.1 — Building a Custom MCP Server (v2 SDK) (Part 1, Exercise 2.1)
+- [ ] 2.1.1 Custom MCP Server Core (`mcp/server.ts`): use `@modelcontextprotocol/server` + `zod/v4` (zero legacy `@modelcontextprotocol/sdk`), register developer tools via `server.registerTool(name, { description, inputSchema, outputSchema }, handler)`, return `{ isError: true, content: [{ type: 'text', text }] }` on expected runtime errors without crashing, and pipe all diagnostics strictly to `stderr` (zero `console.log` to `stdout`)
+- Commits: `test(ex2.1): ...` -> `feat(ex2.1): ...`
+- [ ] 2.1.2 Dual Transports (`mcp/stdio.ts` & `mcp/http.ts`): clean stdio entrypoint + Streamable HTTP server bound strictly to `127.0.0.1` with strict `Origin` header validation returning HTTP `403` on origin mismatch
+- Commits: included in `feat(ex2.1)` / verified live
+
+## Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (Part 1, Exercise 2.2)
+- [ ] 2.2.1 Bounded QA Agent Loop (`agent/qaLoop.ts`): `ToolLoopAgent` bounded by `stopWhen: isStepCount(20)`, human-in-the-loop `toolApproval: { applyPatch: 'user-approval' }` fail-closed gate before writing files, and `@google/genai` integration
+- Commits: `test(ex2.2): ...` -> `feat(ex2.2): ...`
+- [ ] 2.2.2 Browser QA MCP Config & Self-Healing Audit (`agent/mcpConfig.ts`, `agent/qaRunner.ts`): `@playwright/mcp` (`browser_snapshot` A11y tree) + `chrome-devtools-mcp` (LCP/INP, network waterfall, console errors) + custom MCP server connection, producing targeted repair patches gated on human approval
+- Commits: `feat(ex2.2)` + `docs(ex2.2)`
