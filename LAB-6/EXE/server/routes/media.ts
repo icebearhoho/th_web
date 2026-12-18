@@ -1,11 +1,12 @@
 import { Router, type Response } from 'express';
-import { createPresignedUploadUrl, signRequestSchema } from '../lib/signer';
-import type { AuthenticatedRequest } from '../middleware/verifyFirebaseToken';
+import { createPresignedUploadUrl, signRequestSchema } from '../lib/signer.ts';
+import type { AuthenticatedRequest } from '../middleware/verifyFirebaseToken.ts';
 
 export interface MediaRouterOptions {
   signingSecret: string;
-  uploadBaseUrl: string;
-  cdnBaseUrl: string;
+  uploadBaseUrl?: string;
+  cdnBaseUrl?: string;
+  enableLocalStoragePut?: boolean;
 }
 
 export function createMediaRouter(options: MediaRouterOptions): Router {
@@ -27,6 +28,16 @@ export function createMediaRouter(options: MediaRouterOptions): Router {
       return;
     }
 
+    const hostOrigin = `${req.protocol}://${req.get('host')}`;
+    const uploadBaseUrl =
+      options.enableLocalStoragePut && !options.uploadBaseUrl
+        ? `${hostOrigin}/api/v2/storage/put`
+        : (options.uploadBaseUrl ?? 'https://r2.justice-himass-tanvuu.dev/upload');
+    const cdnBaseUrl =
+      options.enableLocalStoragePut && !options.cdnBaseUrl
+        ? `${hostOrigin}/api/v2/storage/cdn`
+        : (options.cdnBaseUrl ?? 'https://cdn.justice-himass-tanvuu.dev');
+
     const signed = createPresignedUploadUrl(
       {
         authorUid,
@@ -37,8 +48,8 @@ export function createMediaRouter(options: MediaRouterOptions): Router {
       },
       {
         secret: options.signingSecret,
-        uploadBaseUrl: options.uploadBaseUrl,
-        cdnBaseUrl: options.cdnBaseUrl,
+        uploadBaseUrl,
+        cdnBaseUrl,
       },
     );
 

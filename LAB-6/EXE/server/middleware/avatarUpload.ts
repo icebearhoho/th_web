@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import multer from 'multer';
-import { detectImageMagicBytes } from '../lib/magicBytes';
-import { ALLOWED_MIME_TYPES, MAX_UPLOAD_BYTES } from '../lib/signer';
+import { detectImageMagicBytes } from '../lib/magicBytes.ts';
+import { ALLOWED_MIME_TYPES, MAX_UPLOAD_BYTES } from '../lib/signer.ts';
 
 export const AVATAR_MAX_BYTES = MAX_UPLOAD_BYTES; // <= 5MB
 

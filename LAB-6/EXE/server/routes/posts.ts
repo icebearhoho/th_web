@@ -1,6 +1,6 @@
 import { Router, type Response } from 'express';
 import { z } from 'zod';
-import type { AuthenticatedRequest } from '../middleware/verifyFirebaseToken';
+import type { AuthenticatedRequest } from '../middleware/verifyFirebaseToken.ts';
 
 const createPostBodySchema = z.object({
   caption: z.string().trim().min(5, 'Caption must be at least 5 characters.').max(2000),

@@ -1,6 +1,6 @@
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
-import type { SupportedImageMime } from './magicBytes';
+import type { SupportedImageMime } from './magicBytes.ts';
 
 export const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5MB
@@ -51,6 +51,17 @@ function sanitizeFileName(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80) || 'evidence.bin';
 }
 
+function computeSignature(
+  objectKey: string,
+  contentType: string,
+  maxBytes: number,
+  expiresAt: number,
+  secret: string,
+): string {
+  const canonical = `${objectKey}|${contentType}|${maxBytes}|${expiresAt}`;
+  return createHmac('sha256', secret).update(canonical).digest('hex');
+}
+
 // Cryptographically binds objectKey, ContentType, byteSize and expiry (<= 300s).
 export function createPresignedUploadUrl(
   input: SignInput,
@@ -72,8 +83,13 @@ export function createPresignedUploadUrl(
   const safeName = sanitizeFileName(validated.fileName);
   const objectKey = `evidence/${input.authorUid}/${randomUUID()}-${safeName}`;
 
-  const canonical = `${objectKey}|${validated.contentType}|${validated.byteSize}|${expiresAt}`;
-  const signature = createHmac('sha256', config.secret).update(canonical).digest('hex');
+  const signature = computeSignature(
+    objectKey,
+    validated.contentType,
+    validated.byteSize,
+    expiresAt,
+    config.secret,
+  );
 
   const uploadUrl = new URL(config.uploadBaseUrl);
   uploadUrl.searchParams.set('key', objectKey);
@@ -93,4 +109,34 @@ export function createPresignedUploadUrl(
     expiresIn,
     expiresAt,
   };
+}
+
+export function verifyPresignedSignature(
+  params: {
+    objectKey: string;
+    contentType: string;
+    maxBytes: number;
+    expiresAt: number;
+    signature: string;
+  },
+  secret: string,
+): boolean {
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  if (params.expiresAt < nowSeconds) {
+    return false;
+  }
+
+  const expected = computeSignature(
+    params.objectKey,
+    params.contentType,
+    params.maxBytes,
+    params.expiresAt,
+    secret,
+  );
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  const providedBuf = Buffer.from(params.signature, 'utf8');
+  if (expectedBuf.length !== providedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(expectedBuf, providedBuf);
 }

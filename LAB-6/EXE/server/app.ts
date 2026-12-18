@@ -1,11 +1,19 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import multer from 'multer';
-import { detectImageMagicBytes } from './lib/magicBytes';
-import { avatarUpload, validateAvatarMagicBytes } from './middleware/avatarUpload';
-import { createVerifyFirebaseToken, type TokenVerifier } from './middleware/verifyFirebaseToken';
-import { Post } from './models/Post';
-import { createMediaRouter } from './routes/media';
-import { createPostsRouter, type PostRepository, type StoredPostRecord } from './routes/posts';
+import { detectImageMagicBytes } from './lib/magicBytes.ts';
+import { MAX_UPLOAD_BYTES, verifyPresignedSignature } from './lib/signer.ts';
+import { avatarUpload, validateAvatarMagicBytes } from './middleware/avatarUpload.ts';
+import {
+  createVerifyFirebaseToken,
+  type TokenVerifier,
+} from './middleware/verifyFirebaseToken.ts';
+import { Post } from './models/Post.ts';
+import { createMediaRouter } from './routes/media.ts';
+import {
+  createPostsRouter,
+  type PostRepository,
+  type StoredPostRecord,
+} from './routes/posts.ts';
 
 export type { PostRepository };
 
@@ -15,6 +23,7 @@ export interface CreateAppOptions {
   signingSecret?: string;
   uploadBaseUrl?: string;
   cdnBaseUrl?: string;
+  enableLocalStoragePut?: boolean;
 }
 
 const defaultPostRepository: PostRepository = {
@@ -71,14 +80,6 @@ export function createApp(options: CreateAppOptions = {}): Express {
     process.env.MEDIA_SIGNING_SECRET ??
     process.env.R2_SECRET_ACCESS_KEY ??
     'dev-signing-secret';
-  const uploadBaseUrl =
-    options.uploadBaseUrl ??
-    process.env.R2_UPLOAD_BASE_URL ??
-    'https://r2.justice-himass-tanvuu.dev/upload';
-  const cdnBaseUrl =
-    options.cdnBaseUrl ??
-    process.env.R2_PUBLIC_CDN_URL ??
-    'https://cdn.justice-himass-tanvuu.dev';
 
   app.get('/api/v2/health', (_req, res) => {
     res.status(200).json({ ok: true, engine: 'express-5' });
@@ -87,8 +88,66 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(
     '/api/v2/media',
     verifyAuth,
-    createMediaRouter({ signingSecret, uploadBaseUrl, cdnBaseUrl }),
+    createMediaRouter({
+      signingSecret,
+      uploadBaseUrl: options.uploadBaseUrl ?? process.env.R2_UPLOAD_BASE_URL,
+      cdnBaseUrl: options.cdnBaseUrl ?? process.env.R2_PUBLIC_CDN_URL,
+      enableLocalStoragePut: options.enableLocalStoragePut,
+    }),
   );
+
+  if (options.enableLocalStoragePut) {
+    const objectBucket = new Map<string, { body: Buffer; contentType: string }>();
+
+    app.put(
+      '/api/v2/storage/put',
+      express.raw({ type: ['image/jpeg', 'image/png', 'image/webp'], limit: MAX_UPLOAD_BYTES }),
+      (req: Request, res: Response) => {
+        const objectKey = typeof req.query.key === 'string' ? req.query.key : '';
+        const contentType = typeof req.query.contentType === 'string' ? req.query.contentType : '';
+        const maxBytes = Number(req.query.maxBytes);
+        const expiresAt = Number(req.query.expires);
+        const signature = typeof req.query.signature === 'string' ? req.query.signature : '';
+
+        const validSig = verifyPresignedSignature(
+          { objectKey, contentType, maxBytes, expiresAt, signature },
+          signingSecret,
+        );
+        if (!validSig) {
+          res.status(403).json({ error: 'Invalid or expired presigned upload signature.' });
+          return;
+        }
+
+        const body = req.body;
+        if (!Buffer.isBuffer(body) || body.length === 0 || body.length > MAX_UPLOAD_BYTES) {
+          res.status(400).json({ error: 'Empty or oversized binary payload.' });
+          return;
+        }
+
+        const detected = detectImageMagicBytes(body);
+        if (!detected || detected !== contentType) {
+          res.status(400).json({ error: 'Binary magic bytes do not match signed ContentType.' });
+          return;
+        }
+
+        objectBucket.set(objectKey, { body, contentType });
+        res.status(200).json({ ok: true, objectKey, byteSize: body.length });
+      },
+    );
+
+    app.get('/api/v2/storage/cdn/{*objectKey}', (req: Request, res: Response) => {
+      const rawParam = (req.params as { objectKey?: string | string[] }).objectKey;
+      const key = Array.isArray(rawParam) ? rawParam.join('/') : (rawParam ?? '');
+      const item = objectBucket.get(key);
+      if (!item) {
+        res.status(404).json({ error: 'Media object not found.' });
+        return;
+      }
+      res.setHeader('Content-Type', item.contentType);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.status(200).send(item.body);
+    });
+  }
 
   app.use('/api/v2/posts', (req, res, next) => {
     if (req.method === 'GET') {
