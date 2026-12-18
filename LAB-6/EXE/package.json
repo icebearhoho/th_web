@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "server": "node --env-file-if-exists=.env server/server.ts",
+    "mcp:stdio": "node mcp/stdio.ts",
+    "mcp:http": "node mcp/http.ts",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",

@@ -3,7 +3,18 @@ import { readFileSync } from 'node:fs';
 import { type AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import {
+  CLIENT_CAPABILITIES_META_KEY,
+  CLIENT_INFO_META_KEY,
+  PROTOCOL_VERSION_META_KEY,
+} from '@modelcontextprotocol/server';
 import { createMcpHttpServer } from './http.ts';
+
+const MODERN_META = {
+  [PROTOCOL_VERSION_META_KEY]: '2026-07-28',
+  [CLIENT_INFO_META_KEY]: { name: 'lab6-test-client', version: '1.0.0' },
+  [CLIENT_CAPABILITIES_META_KEY]: {},
+};
 
 let activeCleanup: (() => Promise<void>) | null = null;
 
@@ -46,7 +57,7 @@ describe('Exercise 2.1 — Custom MCP Server (v2 SDK, stdio & Streamable HTTP)',
         jsonrpc: '2.0',
         id: 1,
         method: 'tools/list',
-        params: {},
+        params: { _meta: MODERN_META },
       }),
     });
 
@@ -63,12 +74,13 @@ describe('Exercise 2.1 — Custom MCP Server (v2 SDK, stdio & Streamable HTTP)',
         Accept: 'application/json, text/event-stream',
         Origin: 'http://localhost:5173',
         'MCP-Protocol-Version': '2026-07-28',
+        'Mcp-Method': 'tools/list',
       },
       body: JSON.stringify({
         jsonrpc: '2.0',
         id: 1,
         method: 'tools/list',
-        params: {},
+        params: { _meta: MODERN_META },
       }),
     });
 
@@ -87,12 +99,15 @@ describe('Exercise 2.1 — Custom MCP Server (v2 SDK, stdio & Streamable HTTP)',
         Accept: 'application/json, text/event-stream',
         Origin: 'http://localhost:5173',
         'MCP-Protocol-Version': '2026-07-28',
+        'Mcp-Method': 'tools/call',
+        'Mcp-Name': 'inspect_component',
       },
       body: JSON.stringify({
         jsonrpc: '2.0',
         id: 2,
         method: 'tools/call',
         params: {
+          _meta: MODERN_META,
           name: 'inspect_component',
           arguments: { relativePath: 'src/components/PostCard.tsx' },
         },
@@ -121,12 +136,15 @@ describe('Exercise 2.1 — Custom MCP Server (v2 SDK, stdio & Streamable HTTP)',
         Accept: 'application/json, text/event-stream',
         Origin: 'http://localhost:5173',
         'MCP-Protocol-Version': '2026-07-28',
+        'Mcp-Method': 'tools/call',
+        'Mcp-Name': 'inspect_component',
       },
       body: JSON.stringify({
         jsonrpc: '2.0',
         id: 3,
         method: 'tools/call',
         params: {
+          _meta: MODERN_META,
           name: 'inspect_component',
           arguments: { relativePath: 'src/components/NonExistent.tsx' },
         },
@@ -148,12 +166,15 @@ describe('Exercise 2.1 — Custom MCP Server (v2 SDK, stdio & Streamable HTTP)',
         Accept: 'application/json, text/event-stream',
         Origin: 'http://localhost:5173',
         'MCP-Protocol-Version': '2026-07-28',
+        'Mcp-Method': 'tools/call',
+        'Mcp-Name': 'inspect_component',
       },
       body: JSON.stringify({
         jsonrpc: '2.0',
         id: 4,
         method: 'tools/call',
         params: {
+          _meta: MODERN_META,
           name: 'inspect_component',
           arguments: { relativePath: '../../package.json' },
         },
