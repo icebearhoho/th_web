@@ -1,0 +1,33 @@
+# AI FAILURE AUDIT — LAB 6
+
+**Student:** Ngo Quang Nhiem — 24521269
+**Stack:** React 19 + Vite + TypeScript (`strict: true`), Zod, Firebase v10+ Modular SDK, Pusher Channels
+**Method:** Each feature is prompted atomically with `project-rules.md` as context.
+Every AI output is reviewed before use. A failing test is written first, and a defect is
+fixed by a separate commit. Buggy code is never committed without its failing test.
+
+## Defects found in this lab
+
+| # | Exercise | Failure mode | Root cause | Detected with | Fix |
+|---|----------|--------------|------------|---------------|-----|
+| — | — | *(Populated as defects are caught during TDD, typecheck, lint, or review)* | — | — | — |
+
+## Specification notes (logged so they are not repeated)
+
+| Exercise | Note | Decision |
+|----------|------|----------|
+| S1 | Sprint 1 slide references "Part 2, Slide 23 (Full Architecture & Component Specs)" which is not yet attached | Implemented the full contract specified on the Part 1 Exercise 0.1, Exercise 0.2, and Sprint 1 slides (`createRoot`, `PostProps`, `StoryProps`, `<StoriesStrip />`, `<EvidenceUploadForm />`, `<PostStream />`, `usePusherDelta`, WCAG 2.2 AA `<button>` controls with `aria-pressed` & `aria-label`); keep components cleanly typed and modular so any Part 2 Slide 23 field additions drop in cleanly |
+
+## Guarded legacy anti-patterns (Part 1, Exercises 0.1 & 0.2)
+
+None of the legacy bugs or AI hallucinations below are allowed to enter committed code; each is guarded by automated tests.
+
+| # | Legacy / Hallucinated Pattern | Guard in this repo |
+|---|-------------------------------|--------------------|
+| 01 | `ReactDOM.render` (legacy p.18) | `src/main.test.ts`: asserts `createRoot` from `react-dom/client` and forbids `ReactDOM.render` |
+| 02 | `useEffect([user, username])` keystroke auth storm (legacy p.5) | `src/hooks/useAuthUser.test.ts`: asserts `onAuthStateChanged` subscribes once on mount (`[]`) and unsubscribes on unmount |
+| 03 | Obsolete `<center>` tag, unassociated `<Input>`, button `onClick` form submit | `src/components/AuthModal.test.tsx`: asserts `<dialog>`, `<label htmlFor>` linked via `useId()`, native `<form onSubmit>`, and zero `<center>` |
+| 04 | Firebase v8 namespace (`firebase.auth()`) or hardcoded API keys | `src/lib/firebase.test.ts`: asserts modular `firebase/app` & `firebase/auth` imports and `import.meta.env.VITE_*` |
+| 05 | Node.js `'form-data'` import, manual multipart boundary header, `postDat` typo (legacy p.27) | `src/api/posts.test.ts`: asserts native browser `FormData`, zero manual `Content-Type` header, zero `'form-data'` or `postDat` in source |
+| 06 | Missing `key={post._id}` (legacy p.23), `console.log` inside JSX ternary, clickable `<div className="post__option">` | `src/components/PostStream.test.tsx`: asserts stable `_id` keys, zero console warnings/logs, and semantic `<button>` elements with `aria-pressed` and `aria-label` |
+| 07 | Full `/posts` refetch on Pusher event or missing teardown | `src/hooks/usePusherDelta.test.ts`: asserts `_id`-deduplicated delta prepend, zero `fetch` refetch on event, and `unbind_all()` + `disconnect()` cleanup |
