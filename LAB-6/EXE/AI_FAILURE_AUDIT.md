@@ -10,7 +10,7 @@ fixed by a separate commit. Buggy code is never committed without its failing te
 
 | # | Exercise | Failure mode | Root cause | Detected with | Fix |
 |---|----------|--------------|------------|---------------|-----|
-| — | — | *(Populated as defects are caught during TDD, typecheck, lint, or review)* | — | — | — |
+| 1 | 0.1.1 | Source-rule guard `useAuthUser.test.ts` failed even though `useEffect` used `[]` | Explanatory comment in `useAuthUser.ts` literally quoted the forbidden pattern `useEffect([user, username])`, tripping the regex guard | `npm test` (Vitest red run) | Reworded comment to describe the legacy bug without embedding the raw anti-pattern token |
 
 ## Specification notes (logged so they are not repeated)
 
