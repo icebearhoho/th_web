@@ -15,6 +15,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@google/genai": "^3.11.1",
     "@modelcontextprotocol/server": "^2.6.0",
     "express": "^5.3.0",
     "firebase": "^13.4.0",
