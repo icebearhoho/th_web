@@ -11,6 +11,8 @@ fixed by a separate commit. Buggy code is never committed without its failing te
 | # | Exercise | Failure mode | Root cause | Detected with | Fix |
 |---|----------|--------------|------------|---------------|-----|
 | 1 | 0.1.1 | Source-rule guard `useAuthUser.test.ts` failed even though `useEffect` used `[]` | Explanatory comment in `useAuthUser.ts` literally quoted the forbidden pattern `useEffect([user, username])`, tripping the regex guard | `npm test` (Vitest red run) | Reworded comment to describe the legacy bug without embedding the raw anti-pattern token |
+| 2 | 0.1.2 | `FirebaseError (auth/invalid-api-key)` crashed app boot and `main.test.ts` once `App.tsx` imported `useAuthUser` | `firebase.ts` eagerly called `getAuth(app)` at module load even when `VITE_FIREBASE_API_KEY` was unset in `.env` or isolated tests | `npm test` after wiring `App.tsx` | Guarded Firebase initialization behind `isFirebaseConfigured` so the UI boots cleanly without `.env` and throws a clear config error only on submit; isolated `App` in `main.test.ts` |
+| 3 | 0.1.2 | Oxlint warning `set-state-in-effect` in `AuthModal.tsx` | Mirroring the `mode` prop into local state with `useEffect(() => { setActiveMode(mode); setError(null); })` triggers cascading renders | `npm run lint` | Derived `activeMode` directly during render (`onModeChange ? mode : uncontrolledMode`) and cleared `error` inside event handlers instead of an effect |
 
 ## Specification notes (logged so they are not repeated)
 

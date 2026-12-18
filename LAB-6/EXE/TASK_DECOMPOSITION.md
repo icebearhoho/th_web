@@ -9,8 +9,8 @@
 ## Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (Part 1, Exercise 0.1)
 - [x] 0.1.1 Core Runtime & Auth Hygiene: React 19 `createRoot` entry (`main.tsx`), Firebase v10+ modular SDK (`VITE_*` secret isolation), `useAuthUser` single-subscription `useEffect([])` (eliminating `[user, username]` keystroke storms), and strict TypeScript + Zod auth schemas (`loginSchema`, `registerSchema`)
 - Commits: `test(ex0.1.1): add failing tests for createRoot, modular firebase, useAuthUser and zod auth schemas` -> `feat(ex0.1.1): react19 createRoot, modular firebase, useAuthUser and zod auth schemas`
-- [ ] 0.1.2 Accessible Auth Modal: native `<dialog>` `AuthModal` with `useId()` linked `<label htmlFor>` fields, native `<form onSubmit>` wired to Zod + modular Firebase auth, zero obsolete `<center>` tags
-- Commits: `test(ex0.1.2): ...` -> `feat(ex0.1.2): ...`
+- [x] 0.1.2 Accessible Auth Modal: native `<dialog>` `AuthModal` with `useId()` linked `<label htmlFor>` fields, native `<form onSubmit>` wired to Zod + modular Firebase auth, zero obsolete `<center>` tags
+- Commits: `test(ex0.1.2): add failing tests for accessible dialog AuthModal` -> `feat(ex0.1.2): accessible dialog AuthModal, App header and WCAG styles`
 
 ## Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (Part 1, Exercise 0.2)
 - [ ] 0.2.1 Native FormData Client & Delta Sync Hook: strict `PostProps`/`StoryProps` types, native browser `FormData` upload client (no Node `'form-data'`, no manual boundary header, fixing legacy `postDat` typo), and `usePusherDelta` (`_id` deduplication prepend, no full `/posts` refetch, `unbind_all()` + `disconnect()` cleanup)
