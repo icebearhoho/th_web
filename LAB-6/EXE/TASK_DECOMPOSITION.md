@@ -49,7 +49,7 @@
 - Commits: `docs(ex2.1): tick Exercise 2.1 tasks and log 2026-07-28 MCP envelope audit entry`
 
 ## Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (Part 1, Exercise 2.2)
-- [ ] 2.2.1 Bounded QA Agent Loop (`agent/qaLoop.ts`): `ToolLoopAgent` bounded by `stopWhen: isStepCount(20)`, human-in-the-loop `toolApproval: { applyPatch: 'user-approval' }` fail-closed gate before writing files, and `@google/genai` integration
-- Commits: `test(ex2.2): ...` -> `feat(ex2.2): ...`
-- [ ] 2.2.2 Browser QA MCP Config & Self-Healing Audit (`agent/mcpConfig.ts`, `agent/qaRunner.ts`): `@playwright/mcp` (`browser_snapshot` A11y tree) + `chrome-devtools-mcp` (LCP/INP, network waterfall, console errors) + custom MCP server connection, producing targeted repair patches gated on human approval
-- Commits: `feat(ex2.2)` + `docs(ex2.2)`
+- [x] 2.2.1 Bounded QA Agent Loop (`agent/qaLoop.ts`): `ToolLoopAgent` bounded by `stopWhen: isStepCount(20)`, human-in-the-loop `toolApproval: { applyPatch: 'user-approval' }` fail-closed gate before writing files, and `@google/genai` integration
+- Commits: `test(ex2.2): add @google/genai SDK and failing ToolLoopAgent/MCP QA tests` -> `feat(ex2.2): ToolLoopAgent with stopWhen(20), user-approval gate and Playwright/DevTools MCP config`
+- [x] 2.2.2 Browser QA MCP Config & Self-Healing Audit (`agent/mcpConfig.ts`, `agent/qaLoop.ts`): `@playwright/mcp` (`browser_snapshot` A11y tree) + `chrome-devtools-mcp` (LCP/INP, network waterfall, console errors) + custom MCP server connection, producing targeted repair patches gated on human approval
+- Commits: `docs(ex2.2): tick Exercise 2.2 tasks in task decomposition`
