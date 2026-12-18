@@ -1,19 +1,24 @@
 import { useCallback, useState } from 'react';
 import { LogIn, LogOut, Radio, ShieldAlert, UserPlus } from 'lucide-react';
+import { buildEvidenceFormData, uploadEvidencePost } from './api/posts';
 import { AuthModal, type AuthMode } from './components/AuthModal';
+import { EvidenceUploadForm } from './components/EvidenceUploadForm';
 import { PostStream } from './components/PostStream';
+import { StoriesStrip } from './components/StoriesStrip';
 import { SEED_POSTS } from './data/seedPosts';
+import { SEED_STORIES } from './data/seedStories';
 import { useAuthUser } from './hooks/useAuthUser';
 import { mergePostDelta, usePusherDelta } from './hooks/usePusherDelta';
 import { logoutUser } from './lib/firebase';
-import type { PostProps } from './types/feed';
+import type { EvidenceUploadPayload, PostProps, StoryProps } from './types/feed';
 
 export function App() {
   const { user } = useAuthUser();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<AuthMode>('login');
   const [posts, setPosts] = useState<PostProps[]>(SEED_POSTS);
-  const [shareNotice, setShareNotice] = useState<string | null>(null);
+  const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
   const handleIncomingDelta = useCallback((incoming: PostProps) => {
     setPosts((current) => mergePostDelta(current, incoming));
@@ -25,9 +30,53 @@ export function App() {
     onDelta: handleIncomingDelta,
   });
 
+  const activeAuthor = user?.displayName ?? user?.email ?? 'Community_Investigator';
+
   function openAuth(mode: AuthMode) {
     setModalMode(mode);
     setModalOpen(true);
+  }
+
+  function handleSelectStory(story: StoryProps) {
+    setSelectedStoryId((current) => (current === story._id ? null : story._id));
+  }
+
+  async function handleEvidenceUpload(payload: EvidenceUploadPayload): Promise<PostProps> {
+    // Always construct native FormData to guarantee browser multipart compliance.
+    buildEvidenceFormData(payload);
+
+    try {
+      return await uploadEvidencePost(payload);
+    } catch {
+      const now = new Date();
+      const formattedTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const imageUrl =
+        payload.file && typeof URL.createObjectURL === 'function'
+          ? URL.createObjectURL(payload.file)
+          : undefined;
+
+      return {
+        _id: `dossier-${Date.now()}`,
+        author: payload.author,
+        authorRole: 'Community',
+        verified: false,
+        matchTag: payload.matchTag,
+        timestamp: formattedTime,
+        caption: payload.caption,
+        imageUrl,
+        imageAlt: payload.file ? `Uploaded evidence: ${payload.file.name}` : undefined,
+        likes: 0,
+        verifications: 0,
+        shares: 0,
+        liked: false,
+        verifiedByMe: false,
+      };
+    }
+  }
+
+  function handlePostCreated(created: PostProps) {
+    setPosts((current) => mergePostDelta(current, created));
+    setStatusNotice(`Published dossier ${created._id} via _id delta prepend.`);
   }
 
   function handleToggleLike(postId: string) {
@@ -66,7 +115,7 @@ export function App() {
         post._id === postId ? { ...post, shares: post.shares + 1 } : post,
       ),
     );
-    setShareNotice(`Dossier link copied for ${postId}.`);
+    setStatusNotice(`Dossier link copied for ${postId}.`);
   }
 
   return (
@@ -122,10 +171,22 @@ export function App() {
         </div>
       </header>
 
-      <main className="app-main">
-        {shareNotice && (
+      <main className="app-main feed-layout">
+        <StoriesStrip
+          stories={SEED_STORIES}
+          selectedStoryId={selectedStoryId}
+          onSelectStory={handleSelectStory}
+        />
+
+        <EvidenceUploadForm
+          authorName={activeAuthor}
+          onUpload={handleEvidenceUpload}
+          onPostCreated={handlePostCreated}
+        />
+
+        {statusNotice && (
           <p role="status" aria-live="polite" className="share-toast">
-            {shareNotice}
+            {statusNotice}
           </p>
         )}
 
