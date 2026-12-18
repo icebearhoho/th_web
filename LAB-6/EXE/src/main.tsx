@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { App } from './App';
+import './index.css';
 
 export function mountApp(container: HTMLElement | null): Root {
   if (!container) {

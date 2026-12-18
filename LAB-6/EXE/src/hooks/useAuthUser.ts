@@ -12,9 +12,13 @@ export interface AuthState {
 // Eliminates the legacy Lab 6 p.5 keystroke re-subscription storm.
 export function useAuthUser(): AuthState {
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => auth !== null);
 
   useEffect(() => {
+    if (!auth) {
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       if (firebaseUser) {
         setUser({

@@ -10,6 +10,10 @@ vi.mock('react-dom/client', () => ({
   })),
 }));
 
+vi.mock('./App', () => ({
+  App: () => null,
+}));
+
 describe('main.tsx (React 19 createRoot entry — Ex 0.1)', () => {
   it('mounts the application using createRoot from react-dom/client', async () => {
     const container = document.createElement('div');
