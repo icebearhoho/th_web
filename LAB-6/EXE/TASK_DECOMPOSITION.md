@@ -31,10 +31,10 @@
 - Commits: `test(ex1.1.2): add failing tests for reactive ImageUpload direct-storage component` -> `feat(ex1.1.2): reactive ImageUpload component with 3-step pipeline and progress bar`
 
 ## Exercise 1.2 — Express 5 Signing API & Multer v2.5 Security (Part 1, Exercise 1.2)
-- [ ] 1.2.1 Mongoose 8 Post Schema, Magic Bytes & Multer >= 2.3.0 Guardrails: `Post` model (`authorUid`, `mediaUrl`, `caption`, `timestamps: true`, compound index for `.sort({ createdAt: -1 })`), zero `useNewUrlParser`/`useUnifiedTopology`/callbacks, magic-byte binary inspector, `multer >= 2.3.0` (`GHSA-qvfw-j98x-7q72`) with `limits.fileSize <= 5MB`, and presigned URL signer enforcing `ContentType` binding & `expiresIn <= 300s`
-- Commits: `test(ex1.2.1): ...` -> `feat(ex1.2.1): ...`
-- [ ] 1.2.2 Express 5 Authenticated Signing & Posts API: Firebase Bearer ID token middleware (`401` on missing/invalid token), `POST /api/v2/media/sign` (`400` on invalid MIME or `> 5MB`), `POST /api/v2/posts` & `GET /api/v2/posts`, `POST /api/v2/avatar` (multer + magic bytes), and native Express 5 async error middleware without `try/catch` boilerplate
-- Commits: `test(ex1.2.2): ...` -> `feat(ex1.2.2): ...`
+- [x] 1.2.1 Mongoose 8 Post Schema, Magic Bytes & Multer >= 2.3.0 Guardrails: `Post` model (`authorUid`, `mediaUrl`, `caption`, `timestamps: true`, compound index for `.sort({ createdAt: -1 })`), zero `useNewUrlParser`/`useUnifiedTopology`/callbacks, magic-byte binary inspector, `multer >= 2.3.0` (`GHSA-qvfw-j98x-7q72`) with `limits.fileSize <= 5MB`, and presigned URL signer enforcing `ContentType` binding & `expiresIn <= 300s`
+- Commits: `test(ex1.2.1): add express5/mongoose8/multer>=2.3 deps and failing security tests` -> `feat(ex1.2.1): Mongoose 8 Post schema, magic-byte validator, multer >=2.3 and presigned signer`
+- [x] 1.2.2 Express 5 Authenticated Signing & Posts API: Firebase Bearer ID token middleware (`401` on missing/invalid token), `POST /api/v2/media/sign` (`400` on invalid MIME or `> 5MB`), `POST /api/v2/posts` & `GET /api/v2/posts`, `POST /api/v2/avatar` (multer + magic bytes), and native Express 5 async error middleware without `try/catch` boilerplate
+- Commits: `test(ex1.2.2): add failing tests for Express 5 signing, posts and avatar magic-byte routes` -> `feat(ex1.2.2): Express 5 authenticated media signing, posts and avatar magic-byte routes`
 
 ## Sprint 2 — Signed Direct Media Upload Pipeline (Part 1, Sprint 2)
 - [ ] S2.1 End-to-End Authenticated Pipeline: wire `<ImageUpload />` with Firebase Bearer token + `POST /api/v2/media/sign` -> direct binary upload with live progress bar -> `POST /api/v2/posts`, plus runnable Express 5 `server/server.ts`
