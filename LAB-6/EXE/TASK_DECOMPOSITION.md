@@ -37,7 +37,7 @@
 - Commits: `test(ex1.2.2): add failing tests for Express 5 signing, posts and avatar magic-byte routes` -> `feat(ex1.2.2): Express 5 authenticated media signing, posts and avatar magic-byte routes`
 
 ## Sprint 2 — Signed Direct Media Upload Pipeline (Part 1, Sprint 2)
-- [ ] S2.1 End-to-End Authenticated Pipeline: wire `<ImageUpload />` with Firebase Bearer token + `POST /api/v2/media/sign` -> direct binary upload with live progress bar -> `POST /api/v2/posts`, plus runnable Express 5 `server/server.ts`
-- Commits: `test(s2.1): ...` -> `feat(s2.1): ...`
-- [ ] S2.2 Security Audit & Bundle Leak Verification: automated bundle scan verifying zero storage secrets (`R2_SECRET_ACCESS_KEY`, `CLOUDINARY_API_SECRET`) in built `dist/`, HTTP `401`/`400` verification against Express 5, and full test/typecheck/lint/build green run
-- Commits: `test(s2.2): ...` -> `feat(s2.2): ...`
+- [x] S2.1 End-to-End Authenticated Pipeline: wire `<ImageUpload />` with Firebase Bearer token + `POST /api/v2/media/sign` -> direct binary upload with live progress bar -> `POST /api/v2/posts`, plus runnable Express 5 `server/server.ts`
+- Commits: `test(s2): add failing tests for Sprint 2 E2E signed upload pipeline and bundle leak audit` -> `feat(s2): Express 5 server entry, HMAC presigned PUT verification and Sprint 2 E2E pipeline`
+- [x] S2.2 Security Audit & Bundle Leak Verification: automated bundle scan verifying zero storage secrets (`R2_SECRET_ACCESS_KEY`, `CLOUDINARY_API_SECRET`) in built `dist/`, HTTP `401`/`400` verification against Express 5, and full test/typecheck/lint/build green run
+- Commits: `docs(s2): tick Sprint 2 tasks in task decomposition`
