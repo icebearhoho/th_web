@@ -7,7 +7,7 @@ import { ImageUpload } from './ImageUpload';
 
 describe('ImageUpload (Presigned Direct Upload UI & Progress Bar — Ex 1.1.2)', () => {
   it('immediately rejects invalid MIME types and files over 5MB with role="alert"', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ applyAccept: false });
     const requestSign = vi.fn();
 
     render(
@@ -24,8 +24,7 @@ describe('ImageUpload (Presigned Direct Upload UI & Progress Bar — Ex 1.1.2)',
     const fileInput = screen.getByLabelText(/select evidence image/i);
     const badFile = new File(['bad'], 'malware.exe', { type: 'application/x-msdownload' });
 
-    // bypass HTML accept filter to simulate real browser / drag-drop bypass
-    await user.upload(fileInput, badFile, { applyAccept: false });
+    await user.upload(fileInput, badFile);
     expect(screen.getByRole('alert')).toHaveTextContent(/jpeg, png, and webp/i);
 
     const hugeFile = new File([new Uint8Array(MAX_MEDIA_BYTES + 10)], 'huge.png', {

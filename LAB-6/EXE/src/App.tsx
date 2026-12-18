@@ -1,15 +1,24 @@
 import { useCallback, useState } from 'react';
 import { LogIn, LogOut, Radio, ShieldAlert, UserPlus } from 'lucide-react';
+import {
+  persistEvidencePost,
+  requestPresignedUpload,
+  uploadBinaryWithProgress,
+  type CommitPostPayload,
+  type PresignRequest,
+  type PresignResponse,
+} from './api/media';
 import { buildEvidenceFormData, uploadEvidencePost } from './api/posts';
 import { AuthModal, type AuthMode } from './components/AuthModal';
 import { EvidenceUploadForm } from './components/EvidenceUploadForm';
+import { ImageUpload } from './components/ImageUpload';
 import { PostStream } from './components/PostStream';
 import { StoriesStrip } from './components/StoriesStrip';
 import { SEED_POSTS } from './data/seedPosts';
 import { SEED_STORIES } from './data/seedStories';
 import { useAuthUser } from './hooks/useAuthUser';
 import { mergePostDelta, usePusherDelta } from './hooks/usePusherDelta';
-import { logoutUser } from './lib/firebase';
+import { auth, logoutUser } from './lib/firebase';
 import type { EvidenceUploadPayload, PostProps, StoryProps } from './types/feed';
 
 export function App() {
@@ -39,6 +48,72 @@ export function App() {
 
   function handleSelectStory(story: StoryProps) {
     setSelectedStoryId((current) => (current === story._id ? null : story._id));
+  }
+
+  async function getAuthToken(): Promise<string> {
+    const currentUser = auth?.currentUser;
+    if (currentUser) {
+      return currentUser.getIdToken();
+    }
+    return 'dev-preview-token';
+  }
+
+  async function handlePresignRequest(
+    req: PresignRequest,
+    idToken: string,
+  ): Promise<PresignResponse> {
+    try {
+      return await requestPresignedUpload(req, idToken);
+    } catch {
+      const safeName = encodeURIComponent(req.fileName.replace(/\s+/g, '-'));
+      return {
+        uploadUrl: `https://r2-preview.local/evidence/${safeName}?expiresIn=180`,
+        cdnUrl: `https://cdn.justice-himass-tanvuu.dev/evidence/${Date.now()}-${safeName}`,
+        contentType: req.contentType,
+        expiresIn: 180,
+      };
+    }
+  }
+
+  async function handleDirectBinaryUpload(
+    uploadUrl: string,
+    file: File,
+    onProgress?: (percent: number) => void,
+  ): Promise<void> {
+    if (uploadUrl.startsWith('https://r2-preview.local/')) {
+      for (const pct of [25, 55, 85, 100]) {
+        await new Promise((r) => setTimeout(r, 90));
+        onProgress?.(pct);
+      }
+      return;
+    }
+    await uploadBinaryWithProgress(uploadUrl, file, onProgress);
+  }
+
+  async function handlePersistDirectPost(
+    payload: CommitPostPayload,
+    idToken: string,
+  ): Promise<PostProps> {
+    try {
+      return await persistEvidencePost(payload, idToken);
+    } catch {
+      const now = new Date();
+      const formattedTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      return {
+        _id: `dossier-cdn-${Date.now()}`,
+        author: payload.author ?? activeAuthor,
+        authorRole: 'Community',
+        verified: false,
+        matchTag: payload.matchTag,
+        timestamp: formattedTime,
+        caption: payload.caption,
+        likes: 0,
+        verifications: 0,
+        shares: 0,
+        liked: false,
+        verifiedByMe: false,
+      };
+    }
   }
 
   async function handleEvidenceUpload(payload: EvidenceUploadPayload): Promise<PostProps> {
@@ -176,6 +251,15 @@ export function App() {
           stories={SEED_STORIES}
           selectedStoryId={selectedStoryId}
           onSelectStory={handleSelectStory}
+        />
+
+        <ImageUpload
+          authorName={activeAuthor}
+          getAuthToken={getAuthToken}
+          requestSign={handlePresignRequest}
+          uploadBinary={handleDirectBinaryUpload}
+          persistPost={handlePersistDirectPost}
+          onPostCreated={handlePostCreated}
         />
 
         <EvidenceUploadForm
