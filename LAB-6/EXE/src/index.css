@@ -325,3 +325,219 @@ code {
   gap: 0.6rem;
   margin-top: 0.35rem;
 }
+
+/* Exercise 0.2 — Live Pill, PostStream & Semantic PostCard Actions */
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+}
+
+.share-toast {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.65rem;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.post-stream__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.stream-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.post-stream__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.post-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.post-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #04121f;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.post-card__meta {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.post-card__author-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.post-card__author {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.role-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.role-chip--player {
+  color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.role-chip--moderator {
+  color: var(--success);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.post-card__submeta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.match-tag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.post-card__caption {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.96rem;
+}
+
+.post-card__media {
+  margin: 0;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.post-card__image {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.post-card__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.post-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.post-action-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.post-action-btn--liked {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: var(--danger);
+}
+
+.post-action-btn--verified {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--success);
+}
+
+.post-action-btn__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 0.9rem;
+}

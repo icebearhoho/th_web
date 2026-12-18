@@ -1,17 +1,72 @@
-import { useState } from 'react';
-import { LogIn, LogOut, ShieldAlert, UserPlus } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { LogIn, LogOut, Radio, ShieldAlert, UserPlus } from 'lucide-react';
 import { AuthModal, type AuthMode } from './components/AuthModal';
+import { PostStream } from './components/PostStream';
+import { SEED_POSTS } from './data/seedPosts';
 import { useAuthUser } from './hooks/useAuthUser';
+import { mergePostDelta, usePusherDelta } from './hooks/usePusherDelta';
 import { logoutUser } from './lib/firebase';
+import type { PostProps } from './types/feed';
 
 export function App() {
   const { user } = useAuthUser();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<AuthMode>('login');
+  const [posts, setPosts] = useState<PostProps[]>(SEED_POSTS);
+  const [shareNotice, setShareNotice] = useState<string | null>(null);
+
+  const handleIncomingDelta = useCallback((incoming: PostProps) => {
+    setPosts((current) => mergePostDelta(current, incoming));
+  }, []);
+
+  usePusherDelta({
+    channelName: 'evidence-feed',
+    eventName: 'post-created',
+    onDelta: handleIncomingDelta,
+  });
 
   function openAuth(mode: AuthMode) {
     setModalMode(mode);
     setModalOpen(true);
+  }
+
+  function handleToggleLike(postId: string) {
+    setPosts((current) =>
+      current.map((post) => {
+        if (post._id !== postId) return post;
+        const nextLiked = !post.liked;
+        return {
+          ...post,
+          liked: nextLiked,
+          likes: nextLiked ? post.likes + 1 : Math.max(0, post.likes - 1),
+        };
+      }),
+    );
+  }
+
+  function handleToggleVerify(postId: string) {
+    setPosts((current) =>
+      current.map((post) => {
+        if (post._id !== postId) return post;
+        const nextVerified = !post.verifiedByMe;
+        return {
+          ...post,
+          verifiedByMe: nextVerified,
+          verifications: nextVerified
+            ? post.verifications + 1
+            : Math.max(0, post.verifications - 1),
+        };
+      }),
+    );
+  }
+
+  function handleShare(postId: string) {
+    setPosts((current) =>
+      current.map((post) =>
+        post._id === postId ? { ...post, shares: post.shares + 1 } : post,
+      ),
+    );
+    setShareNotice(`Dossier link copied for ${postId}.`);
   }
 
   return (
@@ -27,6 +82,10 @@ export function App() {
           </div>
 
           <nav className="auth-nav" aria-label="Account controls">
+            <span className="live-pill">
+              <Radio size={14} aria-hidden="true" />
+              <span>Delta Sync Ready</span>
+            </span>
             {user ? (
               <div className="user-pill">
                 <span className="user-pill__name">
@@ -64,23 +123,18 @@ export function App() {
       </header>
 
       <main className="app-main">
-        <section className="status-card" aria-labelledby="ex01-heading">
-          <span className="status-badge">Exercise 0.1 Ready</span>
-          <h2 id="ex01-heading" className="status-card__title">
-            React 19 createRoot, Strict TypeScript &amp; Auth Hygiene Active
-          </h2>
-          <p className="status-card__copy">
-            Use the <strong>Sign In</strong> or <strong>Register</strong> buttons above to inspect
-            the native <code>&lt;dialog&gt;</code> modal, <code>useId()</code> linked labels, Zod
-            runtime validation, and single-subscription modular Firebase auth hook.
+        {shareNotice && (
+          <p role="status" aria-live="polite" className="share-toast">
+            {shareNotice}
           </p>
-          <ul className="checklist">
-            <li>Mounted via <code>createRoot</code> from <code>react-dom/client</code></li>
-            <li><code>useAuthUser</code> subscribes once on mount (<code>[]</code>)</li>
-            <li>Zod runtime validation on native <code>&lt;form onSubmit&gt;</code></li>
-            <li>Firebase v10+ modular SDK with <code>VITE_*</code> secret isolation</li>
-          </ul>
-        </section>
+        )}
+
+        <PostStream
+          posts={posts}
+          onToggleLike={handleToggleLike}
+          onToggleVerify={handleToggleVerify}
+          onShare={handleShare}
+        />
       </main>
 
       <AuthModal
