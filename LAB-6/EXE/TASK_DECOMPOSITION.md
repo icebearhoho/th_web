@@ -25,10 +25,10 @@
 - Commits: `test(s1.2): add failing integration tests for Sprint 1 Social Evidence Feed shell` -> `feat(s1.2): integrate #JusticeForHimassTanVuu social evidence feed shell and WCAG styles`
 
 ## Exercise 1.1 — Replacing Legacy GridFS with Presigned Storage (Part 1, Exercise 1.1)
-- [ ] 1.1.1 Direct-Upload Client Contract: `src/api/media.ts` implementing the 3-step presigned architecture (`requestPresignedUpload` -> `uploadBinaryWithProgress` direct PUT via `XMLHttpRequest` -> `persistEvidencePost` lightweight JSON metadata POST), strict MIME (`image/jpeg`, `image/png`, `image/webp`) & `<= 5MB` Zod validation, zero `gridfs-stream` and zero storage secrets in client code
-- Commits: `test(ex1.1.1): ...` -> `feat(ex1.1.1): ...`
-- [ ] 1.1.2 Reactive `<ImageUpload />` UI Shell: accessible file dropzone/picker with `useId()`, MIME/5MB guard, 3-step pipeline status indicators (`1. Sign` -> `2. Direct Upload` -> `3. Persist`), and animated progress bar wired into the feed
-- Commits: `test(ex1.1.2): ...` -> `feat(ex1.1.2): ...`
+- [x] 1.1.1 Direct-Upload Client Contract: `src/api/media.ts` implementing the 3-step presigned architecture (`requestPresignedUpload` -> `uploadBinaryWithProgress` direct PUT via `XMLHttpRequest` -> `persistEvidencePost` lightweight JSON metadata POST), strict MIME (`image/jpeg`, `image/png`, `image/webp`) & `<= 5MB` Zod validation, zero `gridfs-stream` and zero storage secrets in client code
+- Commits: `test(ex1.1.1): add failing tests for 3-step presigned direct-upload media client` -> `feat(ex1.1.1): 3-step presigned direct-upload client with MIME/5MB validation`
+- [x] 1.1.2 Reactive `<ImageUpload />` UI Shell: accessible file dropzone/picker with `useId()`, MIME/5MB guard, 3-step pipeline status indicators (`1. Sign` -> `2. Direct Upload` -> `3. Persist`), and animated progress bar wired into the feed
+- Commits: `test(ex1.1.2): add failing tests for reactive ImageUpload direct-storage component` -> `feat(ex1.1.2): reactive ImageUpload component with 3-step pipeline and progress bar`
 
 ## Exercise 1.2 — Express 5 Signing API & Multer v2.5 Security (Part 1, Exercise 1.2)
 - [ ] 1.2.1 Mongoose 8 Post Schema, Magic Bytes & Multer >= 2.3.0 Guardrails: `Post` model (`authorUid`, `mediaUrl`, `caption`, `timestamps: true`, compound index for `.sort({ createdAt: -1 })`), zero `useNewUrlParser`/`useUnifiedTopology`/callbacks, magic-byte binary inspector, `multer >= 2.3.0` (`GHSA-qvfw-j98x-7q72`) with `limits.fileSize <= 5MB`, and presigned URL signer enforcing `ContentType` binding & `expiresIn <= 300s`
