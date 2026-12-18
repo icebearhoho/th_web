@@ -23,3 +23,21 @@
 - Commits: `test(s1.1): add failing tests for StoriesStrip and EvidenceUploadForm` -> `feat(s1.1): implement StoriesStrip and EvidenceUploadForm deliverable shells`
 - [x] S1.2 Feed Shell Integration & WCAG 2.2 AA Verification: wire `App.tsx` with `AuthModal`, `<StoriesStrip />`, `<EvidenceUploadForm />`, `<PostStream />`, `usePusherDelta`, seed incident dossiers, WCAG 2.2 AA styles, and verify zero console warnings / zero missing keys (`npm test`, `npm run typecheck`, `npm run lint`, `npm run build`)
 - Commits: `test(s1.2): add failing integration tests for Sprint 1 Social Evidence Feed shell` -> `feat(s1.2): integrate #JusticeForHimassTanVuu social evidence feed shell and WCAG styles`
+
+## Exercise 1.1 — Replacing Legacy GridFS with Presigned Storage (Part 1, Exercise 1.1)
+- [ ] 1.1.1 Direct-Upload Client Contract: `src/api/media.ts` implementing the 3-step presigned architecture (`requestPresignedUpload` -> `uploadBinaryWithProgress` direct PUT via `XMLHttpRequest` -> `persistEvidencePost` lightweight JSON metadata POST), strict MIME (`image/jpeg`, `image/png`, `image/webp`) & `<= 5MB` Zod validation, zero `gridfs-stream` and zero storage secrets in client code
+- Commits: `test(ex1.1.1): ...` -> `feat(ex1.1.1): ...`
+- [ ] 1.1.2 Reactive `<ImageUpload />` UI Shell: accessible file dropzone/picker with `useId()`, MIME/5MB guard, 3-step pipeline status indicators (`1. Sign` -> `2. Direct Upload` -> `3. Persist`), and animated progress bar wired into the feed
+- Commits: `test(ex1.1.2): ...` -> `feat(ex1.1.2): ...`
+
+## Exercise 1.2 — Express 5 Signing API & Multer v2.5 Security (Part 1, Exercise 1.2)
+- [ ] 1.2.1 Mongoose 8 Post Schema, Magic Bytes & Multer >= 2.3.0 Guardrails: `Post` model (`authorUid`, `mediaUrl`, `caption`, `timestamps: true`, compound index for `.sort({ createdAt: -1 })`), zero `useNewUrlParser`/`useUnifiedTopology`/callbacks, magic-byte binary inspector, `multer >= 2.3.0` (`GHSA-qvfw-j98x-7q72`) with `limits.fileSize <= 5MB`, and presigned URL signer enforcing `ContentType` binding & `expiresIn <= 300s`
+- Commits: `test(ex1.2.1): ...` -> `feat(ex1.2.1): ...`
+- [ ] 1.2.2 Express 5 Authenticated Signing & Posts API: Firebase Bearer ID token middleware (`401` on missing/invalid token), `POST /api/v2/media/sign` (`400` on invalid MIME or `> 5MB`), `POST /api/v2/posts` & `GET /api/v2/posts`, `POST /api/v2/avatar` (multer + magic bytes), and native Express 5 async error middleware without `try/catch` boilerplate
+- Commits: `test(ex1.2.2): ...` -> `feat(ex1.2.2): ...`
+
+## Sprint 2 — Signed Direct Media Upload Pipeline (Part 1, Sprint 2)
+- [ ] S2.1 End-to-End Authenticated Pipeline: wire `<ImageUpload />` with Firebase Bearer token + `POST /api/v2/media/sign` -> direct binary upload with live progress bar -> `POST /api/v2/posts`, plus runnable Express 5 `server/server.ts`
+- Commits: `test(s2.1): ...` -> `feat(s2.1): ...`
+- [ ] S2.2 Security Audit & Bundle Leak Verification: automated bundle scan verifying zero storage secrets (`R2_SECRET_ACCESS_KEY`, `CLOUDINARY_API_SECRET`) in built `dist/`, HTTP `401`/`400` verification against Express 5, and full test/typecheck/lint/build green run
+- Commits: `test(s2.2): ...` -> `feat(s2.2): ...`
