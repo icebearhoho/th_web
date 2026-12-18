@@ -43,10 +43,10 @@
 - Commits: `docs(s2): tick Sprint 2 tasks in task decomposition`
 
 ## Exercise 2.1 — Building a Custom MCP Server (v2 SDK) (Part 1, Exercise 2.1)
-- [ ] 2.1.1 Custom MCP Server Core (`mcp/server.ts`): use `@modelcontextprotocol/server` + `zod/v4` (zero legacy `@modelcontextprotocol/sdk`), register developer tools via `server.registerTool(name, { description, inputSchema, outputSchema }, handler)`, return `{ isError: true, content: [{ type: 'text', text }] }` on expected runtime errors without crashing, and pipe all diagnostics strictly to `stderr` (zero `console.log` to `stdout`)
-- Commits: `test(ex2.1): ...` -> `feat(ex2.1): ...`
-- [ ] 2.1.2 Dual Transports (`mcp/stdio.ts` & `mcp/http.ts`): clean stdio entrypoint + Streamable HTTP server bound strictly to `127.0.0.1` with strict `Origin` header validation returning HTTP `403` on origin mismatch
-- Commits: included in `feat(ex2.1)` / verified live
+- [x] 2.1.1 Custom MCP Server Core (`mcp/server.ts`): use `@modelcontextprotocol/server` + `zod/v4` (zero legacy `@modelcontextprotocol/sdk`), register developer tools via `server.registerTool(name, { description, inputSchema, outputSchema }, handler)`, return `{ isError: true, content: [{ type: 'text', text }] }` on expected runtime errors without crashing, and pipe all diagnostics strictly to `stderr` (zero `console.log` to `stdout`)
+- Commits: `test(ex2.1): add @modelcontextprotocol/server v2 SDK, WBS update and failing MCP server tests` -> `feat(ex2.1): custom MCP v2 server with stdio and 127.0.0.1 Streamable HTTP transports`
+- [x] 2.1.2 Dual Transports (`mcp/stdio.ts` & `mcp/http.ts`): clean stdio entrypoint + Streamable HTTP server bound strictly to `127.0.0.1` with strict `Origin` header validation returning HTTP `403` on origin mismatch
+- Commits: `docs(ex2.1): tick Exercise 2.1 tasks and log 2026-07-28 MCP envelope audit entry`
 
 ## Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (Part 1, Exercise 2.2)
 - [ ] 2.2.1 Bounded QA Agent Loop (`agent/qaLoop.ts`): `ToolLoopAgent` bounded by `stopWhen: isStepCount(20)`, human-in-the-loop `toolApproval: { applyPatch: 'user-approval' }` fail-closed gate before writing files, and `@google/genai` integration
